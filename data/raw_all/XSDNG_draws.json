@@ -2,10 +2,10 @@
   "station_code": "XSDNG",
   "station_name": "Đà Nẵng",
   "region": "Miền Trung",
-  "updated_at": "2026-11-26T00:58:44.051348+00:00",
-  "draw_count": 405,
-  "last_draw_date": "2026-11-25",
-  "sha256": "e2fd68e32a1462b04a3c298e00ba7645d2e14694468306b19f06b2a735ba8ec6",
+  "updated_at": "2026-11-28T22:44:43.949617+00:00",
+  "draw_count": 406,
+  "last_draw_date": "2026-11-28",
+  "sha256": "ff9b4ed32a4da1408c26bd946d794f364dca62accf2e7f3e4b3a321d106ebfd0",
   "draws": [
     {
       "station_code": "XSDNG",
@@ -9725,6 +9725,30 @@
         "35",
         "48",
         "12"
+      ]
+    },
+    {
+      "station_code": "XSDNG",
+      "draw_date": "2026-11-28",
+      "prizes_last2": [
+        "43",
+        "93",
+        "62",
+        "02",
+        "13",
+        "23",
+        "45",
+        "58",
+        "03",
+        "13",
+        "78",
+        "29",
+        "78",
+        "30",
+        "88",
+        "47",
+        "92",
+        "43"
       ]
     }
   ]

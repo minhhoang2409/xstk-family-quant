@@ -2,10 +2,10 @@
   "station_code": "XSHCM",
   "station_name": "TP. Hồ Chí Minh",
   "region": "Miền Nam",
-  "updated_at": "2026-11-24T03:18:21.883950+00:00",
-  "draw_count": 537,
-  "last_draw_date": "2026-11-23",
-  "sha256": "654d73dfba51c3ae5d391e336a781fb73316c7ee96a5654295080a5d1397d85a",
+  "updated_at": "2026-11-28T22:44:37.224224+00:00",
+  "draw_count": 538,
+  "last_draw_date": "2026-11-28",
+  "sha256": "afc6b960ce998cc399cc36dd4799aff22b69bd024675a1b216c39c448e832c07",
   "draws": [
     {
       "station_code": "XSHCM",
@@ -12893,6 +12893,30 @@
         "25",
         "27",
         "63"
+      ]
+    },
+    {
+      "station_code": "XSHCM",
+      "draw_date": "2026-11-28",
+      "prizes_last2": [
+        "16",
+        "52",
+        "12",
+        "25",
+        "73",
+        "30",
+        "39",
+        "43",
+        "10",
+        "09",
+        "54",
+        "05",
+        "83",
+        "08",
+        "13",
+        "52",
+        "03",
+        "93"
       ]
     }
   ]

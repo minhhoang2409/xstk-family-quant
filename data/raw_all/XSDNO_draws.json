@@ -2,10 +2,10 @@
   "station_code": "XSDNO",
   "station_name": "Đắk Nông",
   "region": "Miền Trung",
-  "updated_at": "2026-11-21T22:10:09.726956+00:00",
-  "draw_count": 215,
-  "last_draw_date": "2026-11-21",
-  "sha256": "19244853cd64355e61de9485d97d52e1de635a2ed82f77c7ef7b834193f95729",
+  "updated_at": "2026-11-28T22:44:47.270612+00:00",
+  "draw_count": 216,
+  "last_draw_date": "2026-11-28",
+  "sha256": "f2cba93cba717aa4ea006afe0da01a7a3a0aa10eb78dfdfeb76865548a7831b3",
   "draws": [
     {
       "station_code": "XSDNO",
@@ -5165,6 +5165,30 @@
         "25",
         "61",
         "24"
+      ]
+    },
+    {
+      "station_code": "XSDNO",
+      "draw_date": "2026-11-28",
+      "prizes_last2": [
+        "99",
+        "76",
+        "22",
+        "59",
+        "90",
+        "20",
+        "21",
+        "39",
+        "56",
+        "84",
+        "64",
+        "25",
+        "30",
+        "17",
+        "49",
+        "18",
+        "00",
+        "62"
       ]
     }
   ]

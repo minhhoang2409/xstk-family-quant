@@ -2,10 +2,10 @@
   "station_code": "XSLA",
   "station_name": "Long An",
   "region": "Miền Nam",
-  "updated_at": "2026-11-21T22:10:03.131072+00:00",
-  "draw_count": 215,
-  "last_draw_date": "2026-11-21",
-  "sha256": "363dcd81acae3a322eb47c425d5e54b1ba3d70001d88ce9ef13d4e3704613f19",
+  "updated_at": "2026-11-28T22:44:39.074689+00:00",
+  "draw_count": 216,
+  "last_draw_date": "2026-11-28",
+  "sha256": "0df90c2bf837a25d3486b25e361f9ddfb28035a7c27c030e86e5eae2cc1924bb",
   "draws": [
     {
       "station_code": "XSLA",
@@ -5165,6 +5165,30 @@
         "71",
         "90",
         "02"
+      ]
+    },
+    {
+      "station_code": "XSLA",
+      "draw_date": "2026-11-28",
+      "prizes_last2": [
+        "54",
+        "62",
+        "05",
+        "54",
+        "92",
+        "94",
+        "92",
+        "68",
+        "36",
+        "83",
+        "89",
+        "29",
+        "11",
+        "39",
+        "34",
+        "29",
+        "40",
+        "87"
       ]
     }
   ]

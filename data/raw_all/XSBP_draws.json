@@ -2,10 +2,10 @@
   "station_code": "XSBP",
   "station_name": "Bình Phước",
   "region": "Miền Nam",
-  "updated_at": "2026-11-21T22:10:04.384277+00:00",
-  "draw_count": 215,
-  "last_draw_date": "2026-11-21",
-  "sha256": "20622f79f8ab86d9d8b62c2b698d189f54bbd0b617a43de02430507f43f2f850",
+  "updated_at": "2026-11-28T22:44:40.441050+00:00",
+  "draw_count": 216,
+  "last_draw_date": "2026-11-28",
+  "sha256": "778e73f67eb21ebacbf572bcd7dddf1aabc2b49a7a4fa1ce5ccc84ac4b591246",
   "draws": [
     {
       "station_code": "XSBP",
@@ -5165,6 +5165,30 @@
         "10",
         "06",
         "02"
+      ]
+    },
+    {
+      "station_code": "XSBP",
+      "draw_date": "2026-11-28",
+      "prizes_last2": [
+        "16",
+        "75",
+        "58",
+        "03",
+        "98",
+        "41",
+        "83",
+        "01",
+        "87",
+        "97",
+        "36",
+        "46",
+        "00",
+        "29",
+        "18",
+        "99",
+        "58",
+        "46"
       ]
     }
   ]

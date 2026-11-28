@@ -2,10 +2,10 @@
   "station_code": "XSQNG",
   "station_name": "Quảng Ngãi",
   "region": "Miền Trung",
-  "updated_at": "2026-11-21T22:10:08.503903+00:00",
-  "draw_count": 215,
-  "last_draw_date": "2026-11-21",
-  "sha256": "7e26cc80903d8173b29d6450cd86777237171f201ac6a9d510c11ec5e21dfbad",
+  "updated_at": "2026-11-28T22:44:45.683204+00:00",
+  "draw_count": 216,
+  "last_draw_date": "2026-11-28",
+  "sha256": "32f2962409cc0d538ade1793b9544b8cb02cef0dc18468743d08c8b88458352b",
   "draws": [
     {
       "station_code": "XSQNG",
@@ -5165,6 +5165,30 @@
         "92",
         "58",
         "49"
+      ]
+    },
+    {
+      "station_code": "XSQNG",
+      "draw_date": "2026-11-28",
+      "prizes_last2": [
+        "84",
+        "11",
+        "60",
+        "06",
+        "72",
+        "75",
+        "07",
+        "85",
+        "60",
+        "06",
+        "21",
+        "44",
+        "60",
+        "76",
+        "40",
+        "45",
+        "57",
+        "37"
       ]
     }
   ]

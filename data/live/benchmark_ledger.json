@@ -3,21 +3,21 @@
   "starting_bankroll_vnd": 1000000,
   "base_stake_per_number_vnd": 18000,
   "payout_per_hit_vnd": 99500,
-  "current_bankroll_vnd": 6091000,
-  "house_money_surplus_vnd": 5091000,
-  "peak_bankroll_vnd": 6176000,
+  "current_bankroll_vnd": 6218000,
+  "house_money_surplus_vnd": 5218000,
+  "peak_bankroll_vnd": 6218000,
   "min_bankroll_vnd": 1000000,
   "max_drawdown_vnd": 432000,
-  "total_tracked_days": 332,
-  "played_days": 191,
+  "total_tracked_days": 333,
+  "played_days": 192,
   "rest_days": 141,
-  "win_days": 121,
+  "win_days": 122,
   "loss_days": 69,
-  "total_cost_vnd": 19386000,
-  "total_revenue_vnd": 24477000,
-  "net_profit_vnd": 5091000,
-  "updated_at": "2026-11-28T05:00:00+07:00",
-  "sha256": "6807e2cabfed21abeb2dcf05d9e6a940bfee7825387d70c2cf0af1aa777cb3d3",
+  "total_cost_vnd": 19458000,
+  "total_revenue_vnd": 24676000,
+  "net_profit_vnd": 5218000,
+  "updated_at": "2026-11-29T05:00:00+07:00",
+  "sha256": "063e9002aa21e392aef5de53b67d5630abe4f7fcbffd14bf654fad6968860e52",
   "entries": [
     {
       "draw_date": "2026-01-01",
@@ -16843,7 +16843,7 @@
     {
       "draw_date": "2026-11-28",
       "weekday_vn": "Thứ 7",
-      "settlement_status": "PENDING",
+      "settlement_status": "SETTLED",
       "verdict_tier": "PLAY_STANDARD",
       "chosen_station_code": "XSBP",
       "chosen_station_name": "Bình Phước",
@@ -16859,13 +16859,70 @@
       "bankroll_before_vnd": 6091000,
       "house_money_before_vnd": 5091000,
       "cost_vnd": 72000,
+      "actual_prizes_last2": [
+        "16",
+        "75",
+        "58",
+        "03",
+        "98",
+        "41",
+        "83",
+        "01",
+        "87",
+        "97",
+        "36",
+        "46",
+        "00",
+        "29",
+        "18",
+        "99",
+        "58",
+        "46"
+      ],
+      "hit_count_k": 2,
+      "hit_details": [
+        {
+          "prize_index": 2,
+          "prize_label": "Giải Sáu (1)",
+          "number": "58"
+        },
+        {
+          "prize_index": 16,
+          "prize_label": "Giải Nhất",
+          "number": "58"
+        }
+      ],
+      "revenue_vnd": 199000,
+      "net_profit_vnd": 127000,
+      "bankroll_after_vnd": 6218000,
+      "house_money_after_vnd": 5218000
+    },
+    {
+      "draw_date": "2026-11-29",
+      "weekday_vn": "Chủ Nhật",
+      "settlement_status": "PENDING",
+      "verdict_tier": "PLAY_STANDARD",
+      "chosen_station_code": "XSDL",
+      "chosen_station_name": "Đà Lạt (Lâm Đồng)",
+      "chosen_region": "Miền Nam",
+      "chosen_config_id": "4x1",
+      "selected_numbers": [
+        "07",
+        "37",
+        "47",
+        "87"
+      ],
+      "recommended_multiplier": 1.0,
+      "bankroll_before_vnd": 6218000,
+      "house_money_before_vnd": 5218000,
+      "cost_vnd": 72000,
       "actual_prizes_last2": [],
       "hit_count_k": null,
       "hit_details": [],
       "revenue_vnd": 0,
       "net_profit_vnd": 0,
-      "bankroll_after_vnd": 6091000,
-      "house_money_after_vnd": 5091000
+      "bankroll_after_vnd": 6218000,
+      "house_money_after_vnd": 5218000
     }
   ]
 }

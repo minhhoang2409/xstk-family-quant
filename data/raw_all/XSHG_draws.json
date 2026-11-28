@@ -2,10 +2,10 @@
   "station_code": "XSHG",
   "station_name": "Hậu Giang",
   "region": "Miền Nam",
-  "updated_at": "2026-11-21T22:10:05.703756+00:00",
-  "draw_count": 215,
-  "last_draw_date": "2026-11-21",
-  "sha256": "cccf41c75fada2c70f104bf186e5d11664f4dcad0d2d5463c9b82f7058674092",
+  "updated_at": "2026-11-28T22:44:42.224320+00:00",
+  "draw_count": 216,
+  "last_draw_date": "2026-11-28",
+  "sha256": "00859453506946104ee31444d5a311a28422ad85e7bdd1e852082f99712a8b35",
   "draws": [
     {
       "station_code": "XSHG",
@@ -5164,6 +5164,30 @@
         "28",
         "46",
         "43",
+        "18"
+      ]
+    },
+    {
+      "station_code": "XSHG",
+      "draw_date": "2026-11-28",
+      "prizes_last2": [
+        "52",
+        "84",
+        "12",
+        "18",
+        "28",
+        "33",
+        "19",
+        "00",
+        "53",
+        "30",
+        "26",
+        "64",
+        "17",
+        "53",
+        "35",
+        "70",
+        "73",
         "18"
       ]
     }

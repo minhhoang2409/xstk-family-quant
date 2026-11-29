@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo Định Lượng 05:00 Sáng — Thứ 2 (30/11/2026 / 2026-11-30)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-alt: #131c2e;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #c084fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 72px;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15.5px;
+    }
+    .container { max-width: 1240px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0b1324 100%);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    h1 { font-size: 1.65rem; margin: 8px 0 10px; color: #ffffff; line-height: 1.3; }
+    h2 {
+      font-size: 1.32rem;
+      margin-top: 32px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      color: var(--accent);
+    }
+    h3 { font-size: 1.08rem; margin-top: 16px; margin-bottom: 8px; color: #ffffff; }
+    .subtitle { color: #cbd5e1; font-size: 0.98rem; margin: 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    @media (max-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      body { padding: 14px 10px 48px; font-size: 14.5px; }
+      .grid-4 { grid-template-columns: 1fr; }
+      h1 { font-size: 1.35rem; }
+    }
+    .kpi-box {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; }
+    .kpi-value { font-size: 1.28rem; font-weight: 700; color: #ffffff; margin-top: 4px; }
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: var(--card-alt);
+      padding: 13px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+    }
+    .callout.good { border-left-color: var(--green); background: rgba(34, 197, 94, 0.09); }
+    .callout.warn { border-left-color: var(--amber); background: rgba(245, 158, 11, 0.09); }
+    .callout.bad  { border-left-color: var(--red); background: rgba(239, 68, 68, 0.09); }
+    .table-wrap { width: 100%; overflow-x: auto; margin: 12px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+      background: var(--card);
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    th { background: #0b1324; color: #e2e8f0; font-weight: 700; }
+    td.left, th.left { text-align: left; }
+    .badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .badge-green {
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ade80;
+      border: 1px solid #22c55e;
+    }
+    .badge-amber {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      border: 1px solid #f59e0b;
+    }
+    .badge-red {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      border: 1px solid #ef4444;
+    }
+    .badge-blue {
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+      border: 1px solid #0284c7;
+    }
+    .pos { color: #4ade80; font-weight: 700; }
+    .neg { color: #f87171; font-weight: 700; }
+    .prob-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #0b1324;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .prob-bar-fill { height: 100%; background: var(--accent); border-radius: 4px; }
+    .heatmap-cell {
+      padding: 6px 4px;
+      font-size: 0.82rem;
+      border: 1px solid #263349;
+      background: #131c2e;
+    }
+    .heatmap-recommended {
+      background: rgba(34, 197, 94, 0.28) !important;
+      border: 2px solid #22c55e !important;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .heatmap-sweet5-satellite {
+      background: rgba(245, 158, 11, 0.28) !important;
+      border: 2px solid #f59e0b !important;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      background: #0b1324;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      color: #38bdf8;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <span class="badge badge-blue">📡 CHUYÊN VIÊN BÁO CÁO ĐỊNH LƯỢNG 05:00 SÁNG (100% TOÁN HỌC THUẦN TÚY)</span>
+      <a href="../index.html">⬅️ Về Trang Chủ Dashboard Quỹ Chuẩn</a>
+    </div>
+    <h1>Báo Cáo Giải Trình Toán Học Ngày 30/11/2026 (Thứ 2 — 2026-11-30)</h1>
+    <p class="subtitle">
+      Thời điểm kết xuất: <code>2026-11-30T05:00:00+07:00</code> •
+      Tài liệu JSON Kiểm toán: <a href="2026-11-30.json"><code>2026-11-30.json</code></a> •
+      Canonical URL: <code>https://minhhoang2409.github.io/xstk-family-quant/daily/2026-11-30.html</code>
+    </p>
+  </header>
+  <section id="section-1-executive-verdict" class="card">
+    <h2>Khu vực 1 — Tóm tắt Quyết định Chiến thuật 05:00 Sáng &amp; Giải trình Toán học</h2>
+    <div class="grid-4" style="margin-bottom: 16px;">
+      <div class="kpi-box">
+        <div class="kpi-label">Phán Quyết Ngày 2026-11-30</div>
+        <div class="kpi-value" style="font-size: 1.02rem;"><span class="badge badge-red">🔴 HÔM NAY NGHỈ — BẢO TOÀN VỐN (SKIP_NO_EDGE / 0.0x)</span></div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Đài Ưu Tiên Số 1</div>
+        <div class="kpi-value">TP. Hồ Chí Minh (XSHCM)</div>
+        <div style="font-size: 0.85rem; color: var(--muted);">Miền Nam • Quay 16:15 ICT</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Bộ số quan sát (Không cược - 1x4):</div>
+        <div class="kpi-value" style="color:var(--muted);">80, 85, 87, 89</div>
+        <div style="font-size: 0.85rem; color: var(--muted);">JointR1 = 1.021% • ROI (1x4): -13.06% • Best 5-cfg: -12.61%</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Hệ Số Vốn CPPI / House-Money</div>
+        <div class="kpi-value">0.00x (0 VNĐ)</div>
+        <div style="font-size: 0.85rem; color: var(--muted);">Số dư W = 6,146,000đ • Lãi C = 5,146,000đ</div>
+      </div>
+    </div>
+    <div class="callout warn">
+      <strong>📌 Đối soát kết quả ngày hôm qua (D - 1):</strong> Đối soát kỳ hôm qua (2026-11-29 - Chủ Nhật): Đài Đà Lạt (Lâm Đồng) (XSDL), gói 4x1 (07, 37, 47, 87), hệ số 1.00x -&gt; Trượt (0 nháy) | Chi = 72,000 VNĐ, Thu = 0 VNĐ, Lãi/Lỗ ròng = -72,000 VNĐ | Số dư Quỹ Chuẩn sau đối soát = 6,146,000 VNĐ (Lãi tích lũy House-Money = 5,146,000 VNĐ).
+      <p><strong>Chi tiết đối soát ngày 2026-11-29 (Chủ Nhật):</strong> Đài <code>Đà Lạt (Lâm Đồng) (XSDL)</code> | Cấu hình <code>4x1</code> (Số: <code>07, 37, 47, 87</code>) | Hệ số <code>1.00x</code> | Kết quả: <strong>0 nháy</strong> (Không trúng giải nào) | Chi: <code>72,000 VNĐ</code> | Thu: <code>0 VNĐ</code> | Lãi/Lỗ ròng: <strong class="neg">-72,000 VNĐ</strong> | Số dư Quỹ Chuẩn W: <strong>6,146,000 VNĐ</strong> (Quỹ Lãi Ròng C: <strong>5,146,000 VNĐ</strong>).</p>
+    </div>
+    <div class="grid-2">
+      <div class="callout bad">
+        <h3>Câu hỏi 1 — Hôm nay có nên đánh không? Vì sao?</h3>
+        <p>🔴 KHUYẾN NGHỊ HÔM NAY (2026-11-30 - Thứ 2): BÁO NGHỈ ĐỊNH KỲ LỊCH 5/2 — KHÔNG ĐÁNH (ĐỨNG NGOÀI BẢO TOÀN VỐN 0.00x). Xét trên toàn cục 7 thứ trong tuần (&lt; 2026-11-30), hôm nay (Thứ 2) xếp hạng cân bằng #2/7 (thuộc 2 thứ có lồng cầu cân bằng nhất tuần: Thứ 6, Thứ 2). Đài dẫn đầu bảng hôm nay là TP. Hồ Chí Minh (XSHCM) với xác suất trúng đồng thời Hạng-1 hai lồng cầu JointR1 = 1.021% (so với ngưỡng Selective Alpha 1.105%; Lồng Hàng Chục = 10.20%, Lồng Hàng Đơn Vị = 10.01% so với điểm hòa vốn 10.69%) và hiệu suất kiểm định OOS 3 năm đạt ROI = -12.61% (cấu hình khuyến nghị 1x4 đạt ROI = -13.06%). Kiểm định đa khung W thuộc {15, 30, 60} ghi nhận Chi2_max = 15.37 (ngưỡng Monte Carlo P90 = 17.65, P95 = 20.00), Bayes Factor BF10_max = 1.20. Theo Kỷ Luật Lịch Chơi 5/2 Theo Độ Cân Bằng Lồng Cầu, hệ thống kích hoạt lệnh NGHỈ ĐỊNH KỲ (0.00x) vào 2 thứ cân bằng nhất tuần để bảo toàn 100% vốn. Độ dài chuỗi chế độ BOCD ổn định ở r_t = 15 kỳ (&gt; 4 kỳ). Lịch Chơi 5/2 Theo Độ Cân Bằng Lồng Cầu: Hôm nay (Thứ 2) xếp hạng cân bằng #2/7 trong tuần (thuộc 2 ngày nghỉ định kỳ: Thứ 6, Thứ 2), lồng cầu các đài cân bằng sát nhiễu trắng nên hệ thống kích hoạt lệnh NGHỈ ĐỊNH KỲ 5/2 (0.00x) tiết kiệm 28,6% chi phí tuần.</p>
+      </div>
+      <div class="callout">
+        <h3>Câu hỏi 2 — Nên đánh đài gì? Khu vực nào?</h3>
+        <p>Trong tổng số 5 đài mở thưởng ngày 2026-11-30 (Thứ 2), KHÔNG có đài nào giải ngân hôm nay. Đài có điểm xếp hạng cao nhất trong ngày là TP. Hồ Chí Minh (XSHCM) thuộc khu vực Miền Nam (quay lúc 16:15 ICT) với Station Alpha Score = -1.05 (JointR1 = 1.021%, ROI OOS 3 năm = -12.61%), đứng ngoài theo kỷ luật bảo toàn vốn. Các đài loại bỏ / đứng ngoài hôm nay (5 đài): TP. Hồ Chí Minh (XSHCM - Miền Nam, AlphaScore=-1.05, JointR1=1.021%, ROI_OOS=-12.61%); Phú Yên (XSPY - Miền Trung, AlphaScore=+5.34, JointR1=1.068%, ROI_OOS=-5.84%); Đồng Tháp (XSDT - Miền Nam, AlphaScore=+4.29, JointR1=1.052%, ROI_OOS=-3.65%); Thừa Thiên Huế (XSTTH - Miền Trung, AlphaScore=-6.18, JointR1=0.980%, ROI_OOS=-16.71%); Cà Mau (XSCM - Miền Nam, AlphaScore=-16.73, JointR1=0.871%, ROI_OOS=-15.33%).</p>
+      </div>
+      <div class="callout good">
+        <h3>Câu hỏi 3 — Với đài nên đánh nhất thì đánh bộ số nào?</h3>
+        <p>Do hôm nay hệ thống BÁO NGHỈ (0.00x), người chơi KHÔNG xuống tiền mua số thực tế. Để phục vụ đối soát học thuật trên đài đứng đầu TP. Hồ Chí Minh (XSHCM), cấu hình tham chiếu tốt nhất là gói 1x4 gồm 4 số: [80, 85, 87, 89] (xác suất trúng ít nhất 1 nháy trong 18 giải = 52.14%, ROI OOS 3 năm = -13.06%). Top 3 bóng Lồng Hàng Chục: bóng 8 (10.00%), bóng 5 (10.00%), bóng 6 (10.00%); Top 4 bóng Lồng Hàng Đơn Vị: bóng 9 (10.04%), bóng 7 (10.03%), bóng 5 (10.02%), bóng 0 (10.02%). So sánh 4 cấu hình chuẩn: gói 2x2 (57, 59, 87, 89: ROI_3Y=-17.62%, P(&gt;=1 nháy/18 giải)=52.16%); gói 1x4 (80, 85, 87, 89: ROI_3Y=-13.06%, P(&gt;=1 nháy/18 giải)=52.14%); gói 4x1 (29, 59, 69, 89: ROI_3Y=-12.61%, P(&gt;=1 nháy/18 giải)=52.17%); gói 3x3 (55, 57, 59, 65, 67, 69, 85, 87, 89: ROI_3Y=-12.61%, P(&gt;=1 nháy/18 giải)=81.78%). Cấu hình Vé Điểm Ngọt Kép Giai đoạn 4 (18.000đ/số, trúng 99.500đ/nháy): (1) Bộ 5 số Điểm Ngọt Bà Cô (sweet_5 - 4 số 2x2 + 1 số vệ tinh dẫn đầu, 90,000 VNĐ/ngày): [57, 59, 69, 87, 89] (P(&gt;=1 nháy/18 giải)=60.41%, tỷ lệ ngày thắng thực nghiệm 3Y=58.80%, lý thuyết 60.28%, ROI_3Y=-13.34%); (2) Bộ 4 số Chuẩn (2x2, 72,000 VNĐ/ngày): [57, 59, 87, 89] (tỷ lệ ngày thắng 3Y=47.57%, lý thuyết 52.04%, ROI_3Y=-17.62%).</p>
+      </div>
+      <div class="callout warn">
+        <h3>Câu hỏi 4 — Đi vốn như thế nào?</h3>
+        <p>Quy tắc Quản trị Vốn CPPI / House-Money (Bảo vệ đáy vốn gốc 1,000,000 VNĐ, đơn vị chuẩn 4 số = 72,000 VNĐ/ngày): Số dư Quỹ Chuẩn hiện tại = 6,146,000 VNĐ (Lãi ròng tích lũy từ tiền nhà cái / House-Money Surplus = 5,146,000 VNĐ). Hệ số đi vốn hôm nay: 0.00x (Thực thi kỷ luật BÁO NGHỈ (0.00x — Nghỉ định kỳ Lịch Chơi 5/2 theo độ cân bằng lồng cầu hoặc đứng ngoài bảo toàn vốn). Khóa phanh tiền mặt 0.0x (cược 0 VNĐ) để bảo toàn 100% số dư 6,146,000 VNĐ.) -&gt; Mức giải ngân chuẩn hôm nay = 0 VNĐ. Bảng quy đổi tiền mẫu theo quy mô vốn gia đình: Vốn 500k (500,000 VNĐ): 0 VNĐ/số -&gt; Tổng chi = 0 VNĐ/ngày (trúng 1 nháy thu 0 VNĐ, lãi ròng +0 VNĐ) | Vốn 1 Triệu (1,000,000 VNĐ): 0 VNĐ/số -&gt; Tổng chi = 0 VNĐ/ngày (trúng 1 nháy thu 0 VNĐ, lãi ròng +0 VNĐ) | Vốn 2 Triệu (2,000,000 VNĐ): 0 VNĐ/số -&gt; Tổng chi = 0 VNĐ/ngày (trúng 1 nháy thu 0 VNĐ, lãi ròng +0 VNĐ) | Vốn 5 Triệu (5,000,000 VNĐ): 0 VNĐ/số -&gt; Tổng chi = 0 VNĐ/ngày (trúng 1 nháy thu 0 VNĐ, lãi ròng +0 VNĐ).</p>
+      </div>
+    </div>
+    <h3>Bảng Xếp Hạng Độ Cân Bằng 7 Thứ Trong Tuần (Lịch Chơi 5/2 Theo Độ Cân Bằng Lồng Cầu &lt; 2026-11-30)</h3>
+    <div class="callout bad">
+      🛑 <strong>HÔM NAY (Thứ 2, Hạng cân bằng #2/7): NGHỈ ĐỊNH KỲ 5/2 (0.0x)</strong> — Thuộc <strong>2 ngày lồng cầu cân bằng nhất tuần (Thứ 6, Thứ 2)</strong>, nghỉ định kỳ bảo toàn vốn (tiết kiệm 28,6% chi phí tuần).
+    </div>
+    <div class="table-wrap">
+      <table id="weekly-5-2-schedule-table">
+        <thead>
+          <tr>
+            <th>Hạng Cân Bằng</th>
+            <th class="left">Thứ Trong Tuần</th>
+            <th class="left">Các Đài Mở Thưởng</th>
+            <th class="left">Đài Lệch Mạnh Nhất Ngày</th>
+            <th>Max χ²</th>
+            <th>Mean χ²</th>
+            <th>Max BF10</th>
+            <th>Min Entropy (30 kỳ)</th>
+            <th>Phán Quyết Lịch 5/2</th>
+          </tr>
+        </thead>
+        <tbody><tr><td><strong>#1</strong></td><td class="left"><strong>Thứ 6</strong></td><td class="left">5 đài: <code>XSVL</code>, <code>XSBD</code>, <code>XSTV</code>, <code>XSGL</code>, <code>XSNT</code></td><td class="left"><strong>Vĩnh Long</strong> (<code>XSVL</code>)</td><td><strong>14.78</strong></td><td>11.67</td><td>0.500</td><td>0.9950</td><td><span class="badge badge-red">🛑 NGHỈ ĐỊNH KỲ 5/2 (0.0x — Cân bằng #1)</span></td></tr><tr><td><strong>#2</strong></td><td class="left"><strong>Thứ 2</strong> <span class="badge badge-blue">📍 Hôm nay</span></td><td class="left">5 đài: <code>XSHCM</code>, <code>XSDT</code>, <code>XSCM</code>, <code>XSTTH</code>, <code>XSPY</code></td><td class="left"><strong>TP. Hồ Chí Minh</strong> (<code>XSHCM</code>)</td><td><strong>15.37</strong></td><td>12.15</td><td>1.196</td><td>0.9934</td><td><span class="badge badge-red">🛑 NGHỈ ĐỊNH KỲ 5/2 (0.0x — Cân bằng #2)</span></td></tr><tr><td><strong>#3</strong></td><td class="left"><strong>Thứ 4</strong></td><td class="left">5 đài: <code>XSDN</code>, <code>XSCT</code>, <code>XSST</code>, <code>XSDNG</code>, <code>XSKH</code></td><td class="left"><strong>Sóc Trăng</strong> (<code>XSST</code>)</td><td><strong>16.15</strong></td><td>12.53</td><td>1.062</td><td>0.9936</td><td><span class="badge badge-green">🟢 CHƠI ĐIỂM NGỌT 5/2 (1.0x — Đều tay)</span></td></tr><tr><td><strong>#4</strong></td><td class="left"><strong>Thứ 7</strong></td><td class="left">7 đài: <code>XSHCM</code>, <code>XSLA</code>, <code>XSBP</code>, <code>XSHG</code>, <code>XSDNG</code>, <code>XSQNG</code>, <code>XSDNO</code></td><td class="left"><strong>Bình Phước</strong> (<code>XSBP</code>)</td><td><strong>17.48</strong></td><td>12.35</td><td>2.623</td><td>0.9934</td><td><span class="badge badge-green">🟢 CHƠI ĐIỂM NGỌT 5/2 (1.0x — Đều tay)</span></td></tr><tr><td><strong>#5</strong></td><td class="left"><strong>Chủ Nhật</strong></td><td class="left">6 đài: <code>XSTG</code>, <code>XSKG</code>, <code>XSDL</code>, <code>XSTTH</code>, <code>XSKH</code>, <code>XSKT</code></td><td class="left"><strong>Đà Lạt (Lâm Đồng)</strong> (<code>XSDL</code>)</td><td><strong>17.93</strong></td><td>13.85</td><td>2.787</td><td>0.9920</td><td><span class="badge badge-green">🟢 CHƠI ĐIỂM NGỌT 5/2 (1.0x — Đều tay)</span></td></tr><tr><td><strong>#6</strong></td><td class="left"><strong>Thứ 5</strong></td><td class="left">6 đài: <code>XSTN</code>, <code>XSAG</code>, <code>XSBTH</code>, <code>XSBDI</code>, <code>XSQT</code>, <code>XSQB</code></td><td class="left"><strong>Quảng Trị</strong> (<code>XSQT</code>)</td><td><strong>18.11</strong></td><td>13.82</td><td>1.994</td><td>0.9937</td><td><span class="badge badge-green">🟢 CHƠI ĐIỂM NGỌT 5/2 (1.0x — Đều tay)</span></td></tr><tr><td><strong>#7</strong></td><td class="left"><strong>Thứ 3</strong></td><td class="left">5 đài: <code>XSBT</code>, <code>XSVT</code>, <code>XSBL</code>, <code>XSDLK</code>, <code>XSQNM</code></td><td class="left"><strong>Bến Tre</strong> (<code>XSBT</code>)</td><td><strong>56.94</strong></td><td>23.46</td><td>328837464.366</td><td>0.9795</td><td><span class="badge badge-green">🟢 CHƠI ĐIỂM NGỌT 5/2 (1.0x — Đều tay)</span></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="section-2-station-comparison" class="card">
+    <h2>Khu vực 2 — Bảng Chấm Điểm &amp; So Sánh Toàn Bộ 5 Đài Mở Thưởng Trong Ngày</h2>
+    <p class="subtitle">
+      Kiểm định nhân quả nghiêm ngặt trước giờ mở thưởng (<code>draw_date &lt; 2026-11-30</code>) trên đa cửa sổ W ∈ {15, 30, 60} đối chiếu 1.000 kịch bản Monte Carlo Null (<code>seed=42</code>). Mốc hòa vốn đơn lồng: <code>10.6904%</code>.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Hạng</th>
+            <th class="left">Đài Mở Thưởng</th>
+            <th>Khu Vực &amp; Giờ Quay</th>
+            <th>Cỡ Mẫu 3 Năm</th>
+            <th>χ²_max vs Null (P90/P95)</th>
+            <th>BF10 &amp; Entropy</th>
+            <th>BOCD Run Length r*</th>
+            <th>OOS Rank-1 (Chục / Đơn Vị)</th>
+            <th>JointR1%</th>
+            <th>Bộ Số &amp; OOS ROI 3Y</th>
+            <th>AlphaScore</th>
+            <th>Phán Quyết</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>#1</strong></td><td class="left"><strong>TP. Hồ Chí Minh</strong> (<code>XSHCM</code>)</td><td>Miền Nam<br/><small>16:15 ICT</small></td><td>312 kỳ<br/><small>(&lt; 2026-11-28)</small></td><td><strong>15.37</strong><br/><small>P90=17.65 / P95=20.00</small></td><td>1.196<br/><small>H=0.997/0.993</small></td><td><span class="badge badge-blue">r*=15 kỳ</span></td><td>Chục: <strong>10.20%</strong><br/>Đơn vị: <strong>10.01%</strong></td><td><strong>1.021%</strong><br/><small>(Chuẩn ≥ 1.105%)</small></td><td><code>1x4</code>: <strong>80, 85, 87, 89</strong><br/><span class="neg">ROI (1x4): -13.06%</span><br/><small class="neg">Best 5-cfg: -12.61%</small></td><td><strong>-1.05</strong></td><td><span class="badge badge-red">Nghỉ Định Kỳ 5/2 (0x)</span></td></tr><tr><td><strong>#2</strong></td><td class="left"><strong>Phú Yên</strong> (<code>XSPY</code>)</td><td>Miền Trung<br/><small>17:15 ICT</small></td><td>156 kỳ<br/><small>(&lt; 2026-11-23)</small></td><td><strong>14.56</strong><br/><small>P90=17.22 / P95=19.34</small></td><td>0.409<br/><small>H=0.998/0.994</small></td><td><span class="badge badge-blue">r*=20 kỳ</span></td><td>Chục: <strong>10.36%</strong><br/>Đơn vị: <strong>10.31%</strong></td><td><strong>1.068%</strong><br/><small>(Chuẩn ≥ 1.105%)</small></td><td><code>2x2</code>: <strong>11, 14, 91, 94</strong><br/><span class="neg">ROI (2x2): -5.84%</span></td><td><strong>+5.34</strong></td><td><span class="badge badge-red">Nghỉ Định Kỳ 5/2 (0x)</span></td></tr><tr><td><strong>#3</strong></td><td class="left"><strong>Đồng Tháp</strong> (<code>XSDT</code>)</td><td>Miền Nam<br/><small>16:15 ICT</small></td><td>156 kỳ<br/><small>(&lt; 2026-11-23)</small></td><td><strong>11.65</strong><br/><small>P90=17.22 / P95=19.34</small></td><td>0.188<br/><small>H=0.998/0.997</small></td><td><span class="badge badge-blue">r*=40 kỳ</span></td><td>Chục: <strong>10.46%</strong><br/>Đơn vị: <strong>10.06%</strong></td><td><strong>1.052%</strong><br/><small>(Chuẩn ≥ 1.105%)</small></td><td><code>1x4</code>: <strong>80, 81, 82, 88</strong><br/><span class="neg">ROI (1x4): -3.65%</span></td><td><strong>+4.29</strong></td><td><span class="badge badge-red">Nghỉ Định Kỳ 5/2 (0x)</span></td></tr><tr><td><strong>#4</strong></td><td class="left"><strong>Thừa Thiên Huế</strong> (<code>XSTTH</code>)</td><td>Miền Trung<br/><small>17:15 ICT</small></td><td>312 kỳ<br/><small>(&lt; 2026-11-29)</small></td><td><strong>11.46</strong><br/><small>P90=17.65 / P95=20.00</small></td><td>0.338<br/><small>H=0.999/0.996</small></td><td><span class="badge badge-blue">r*=20 kỳ</span></td><td>Chục: <strong>9.59%</strong><br/>Đơn vị: <strong>10.22%</strong></td><td><strong>0.980%</strong><br/><small>(Chuẩn ≥ 1.105%)</small></td><td><code>4x1</code>: <strong>36, 46, 56, 86</strong><br/><span class="neg">ROI (4x1): -16.71%</span></td><td><strong>-6.18</strong></td><td><span class="badge badge-red">Nghỉ Định Kỳ 5/2 (0x)</span></td></tr><tr><td><strong>#5</strong></td><td class="left"><strong>Cà Mau</strong> (<code>XSCM</code>)</td><td>Miền Nam<br/><small>16:15 ICT</small></td><td>156 kỳ<br/><small>(&lt; 2026-11-23)</small></td><td><strong>7.70</strong><br/><small>P90=17.22 / P95=19.34</small></td><td>0.141<br/><small>H=0.998/0.998</small></td><td><span class="badge badge-blue">r*=20 kỳ</span></td><td>Chục: <strong>9.51%</strong><br/>Đơn vị: <strong>9.16%</strong></td><td><strong>0.871%</strong><br/><small>(Chuẩn ≥ 1.105%)</small></td><td><code>4x1</code>: <strong>05, 35, 55, 65</strong><br/><span class="neg">ROI (4x1): -17.89%</span><br/><small class="neg">Best 5-cfg: -15.33%</small></td><td><strong>-16.73</strong></td><td><span class="badge badge-red">Nghỉ Định Kỳ 5/2 (0x)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Giải trình định lượng chi tiết từng đài mở thưởng hôm nay:</h3>
+    <ul>
+      <li><strong>TP. Hồ Chí Minh (XSHCM):</strong> Đài TP. Hồ Chí Minh (XSHCM - Miền Nam) [NGHỈ ĐỊNH KỲ LỊCH 5/2 (0.0x)]: JointR1 = 1.021% chưa đạt ngưỡng lọc 1.105% và ROI thực nghiệm OOS 3 năm = -12.61% &lt;= 0% (Lồng Chục = 10.20%, Lồng Đơn Vị = 10.01%). Kiểm định đa khung W thuộc {15, 30, 60} ghi nhận Chi2_max = 15.37 (ngưỡng Monte Carlo P90 = 17.65, P95 = 20.00), hệ số Bayes BF10_max = 1.20, độ dài chế độ BOCD r_t = 15 kỳ. Cấu hình tối ưu &lt; D: 1x4 (80, 85, 87, 89) | Điểm Ngọt 5 số sweet_5: (57, 59, 69, 87, 89).</li>
+<li><strong>Phú Yên (XSPY):</strong> Đài Phú Yên (XSPY - Miền Trung) [NGHỈ ĐỊNH KỲ LỊCH 5/2 (0.0x)]: JointR1 = 1.068% chưa đạt ngưỡng lọc 1.105% và ROI thực nghiệm OOS 3 năm = -5.84% &lt;= 0% (Lồng Chục = 10.36%, Lồng Đơn Vị = 10.31%). Kiểm định đa khung W thuộc {15, 30, 60} ghi nhận Chi2_max = 14.56 (ngưỡng Monte Carlo P90 = 17.22, P95 = 19.34), hệ số Bayes BF10_max = 0.41, độ dài chế độ BOCD r_t = 20 kỳ. Cấu hình tối ưu &lt; D: 2x2 (11, 14, 91, 94) | Điểm Ngọt 5 số sweet_5: (11, 14, 44, 91, 94).</li>
+<li><strong>Đồng Tháp (XSDT):</strong> Đài Đồng Tháp (XSDT - Miền Nam) [NGHỈ ĐỊNH KỲ LỊCH 5/2 (0.0x)]: JointR1 = 1.052% chưa đạt ngưỡng lọc 1.105% và ROI thực nghiệm OOS 3 năm = -3.65% &lt;= 0% (Lồng Chục = 10.46%, Lồng Đơn Vị = 10.06%). Kiểm định đa khung W thuộc {15, 30, 60} ghi nhận Chi2_max = 11.65 (ngưỡng Monte Carlo P90 = 17.22, P95 = 19.34), hệ số Bayes BF10_max = 0.19, độ dài chế độ BOCD r_t = 40 kỳ. Cấu hình tối ưu &lt; D: 1x4 (80, 81, 82, 88) | Điểm Ngọt 5 số sweet_5: (81, 82, 88, 91, 98).</li>
+<li><strong>Thừa Thiên Huế (XSTTH):</strong> Đài Thừa Thiên Huế (XSTTH - Miền Trung) [NGHỈ ĐỊNH KỲ LỊCH 5/2 (0.0x)]: JointR1 = 0.980% chưa đạt ngưỡng lọc 1.105% và ROI thực nghiệm OOS 3 năm = -16.71% &lt;= 0% (Lồng Chục = 9.59%, Lồng Đơn Vị = 10.22%). Kiểm định đa khung W thuộc {15, 30, 60} ghi nhận Chi2_max = 11.46 (ngưỡng Monte Carlo P90 = 17.65, P95 = 20.00), hệ số Bayes BF10_max = 0.34, độ dài chế độ BOCD r_t = 20 kỳ. Cấu hình tối ưu &lt; D: 4x1 (36, 46, 56, 86) | Điểm Ngọt 5 số sweet_5: (43, 46, 56, 83, 86).</li>
+<li><strong>Cà Mau (XSCM):</strong> Đài Cà Mau (XSCM - Miền Nam) [NGHỈ ĐỊNH KỲ LỊCH 5/2 (0.0x)]: JointR1 = 0.871% chưa đạt ngưỡng lọc 1.105% và ROI thực nghiệm OOS 3 năm = -15.33% &lt;= 0% (Lồng Chục = 9.51%, Lồng Đơn Vị = 9.16%). Kiểm định đa khung W thuộc {15, 30, 60} ghi nhận Chi2_max = 7.70 (ngưỡng Monte Carlo P90 = 17.22, P95 = 19.34), hệ số Bayes BF10_max = 0.14, độ dài chế độ BOCD r_t = 20 kỳ. Cấu hình tối ưu &lt; D: 4x1 (05, 35, 55, 65) | Điểm Ngọt 5 số sweet_5: (05, 07, 55, 65, 67).</li>
+    </ul>
+  </section>
+  <section id="section-3-probabilities-and-configs" class="card">
+    <h2>Khu vực 3 — Bảng Phân Phối Xác Suất 10 Quả Bóng (0–9), Ma Trận Nhiệt 100 Số (00–99) &amp; Toàn Bộ Phương Án Ghép Số Ngọt (TP. Hồ Chí Minh - XSHCM)</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Lồng Hàng Chục (<code>tens_cage</code>) — Phân phối hiệu chuẩn P_AI(0..9)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Quả Bóng</th>
+                <th>Hạng</th>
+                <th>P_AI Hiệu Chuẩn</th>
+                <th>P_BOCD</th>
+                <th>P_Seq (Markov-Gap)</th>
+                <th>So Với Mốc 10.69%</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><strong>Bóng 0</strong></td><td>Hạng 6</td><td><strong>10.00%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.0%;"></div></div></td><td>9.73%</td><td>9.75%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 1</strong></td><td>Hạng 7</td><td><strong>10.00%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.0%;"></div></div></td><td>9.59%</td><td>9.98%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 2</strong></td><td>Hạng 4</td><td><strong>10.00%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.0%;"></div></div></td><td>10.37%</td><td>9.88%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 3</strong></td><td>Hạng 5</td><td><strong>10.00%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.0%;"></div></div></td><td>10.13%</td><td>10.13%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 4</strong></td><td>Hạng 10</td><td><strong>10.00%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.0%;"></div></div></td><td>8.19%</td><td>9.97%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 5</strong></td><td>Hạng 2</td><td><strong>10.00%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.0%;"></div></div></td><td>11.14%</td><td>10.05%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 6</strong></td><td>Hạng 3</td><td><strong>10.00%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.0%;"></div></div></td><td>10.75%</td><td>10.18%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 7</strong></td><td>Hạng 9</td><td><strong>10.00%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.0%;"></div></div></td><td>8.91%</td><td>10.06%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 8</strong></td><td>Hạng 1</td><td><strong>10.00%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.0%;"></div></div></td><td>11.62%</td><td>9.81%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 9</strong></td><td>Hạng 8</td><td><strong>10.00%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.0%;"></div></div></td><td>9.57%</td><td>10.19%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>Lồng Hàng Đơn Vị (<code>units_cage</code>) — Phân phối hiệu chuẩn P_AI(0..9)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Quả Bóng</th>
+                <th>Hạng</th>
+                <th>P_AI Hiệu Chuẩn</th>
+                <th>P_BOCD</th>
+                <th>P_Seq (Markov-Gap)</th>
+                <th>So Với Mốc 10.69%</th>
+              </tr>
+            </thead>
+            <tbody><tr><td><strong>Bóng 0</strong></td><td>Hạng 4</td><td><strong>10.02%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.1%;"></div></div></td><td>10.79%</td><td>9.92%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 1</strong></td><td>Hạng 8</td><td><strong>9.99%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.0%;"></div></div></td><td>9.62%</td><td>10.14%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 2</strong></td><td>Hạng 5</td><td><strong>10.02%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.1%;"></div></div></td><td>10.63%</td><td>9.99%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 3</strong></td><td>Hạng 7</td><td><strong>9.99%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.0%;"></div></div></td><td>9.69%</td><td>9.82%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 4</strong></td><td>Hạng 10</td><td><strong>9.93%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:49.6%;"></div></div></td><td>7.04%</td><td>9.85%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 5</strong></td><td>Hạng 3</td><td><strong>10.02%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.1%;"></div></div></td><td>10.87%</td><td>9.87%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 6</strong></td><td>Hạng 9</td><td><strong>9.97%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:49.9%;"></div></div></td><td>8.77%</td><td>10.05%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 7</strong></td><td>Hạng 2</td><td><strong>10.03%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.2%;"></div></div></td><td>11.24%</td><td>10.06%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 8</strong></td><td>Hạng 6</td><td><strong>10.00%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.0%;"></div></div></td><td>9.84%</td><td>10.09%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr><tr><td><strong>Bóng 9</strong></td><td>Hạng 1</td><td><strong>10.04%</strong><div class="prob-bar-bg"><div class="prob-bar-fill" style="width:50.2%;"></div></div></td><td>11.51%</td><td>10.21%</td><td><span class="badge badge-blue">Dưới 10.69%</span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <h3>Ma Trận Nhiệt 10 × 10 Của 100 Con Số (00–99) — Đánh dấu nổi bật bộ số khuyến nghị (80, 85, 87, 89) &amp; Điểm Ngọt 5 số sweet_5 (57, 59, 69, 87, 89)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Chục \ ĐV</th><th>ĐV 0</th><th>ĐV 1</th><th>ĐV 2</th><th>ĐV 3</th><th>ĐV 4</th><th>ĐV 5</th><th>ĐV 6</th><th>ĐV 7</th><th>ĐV 8</th><th>ĐV 9</th></tr>
+        </thead>
+        <tbody><tr><th>Chục 0</th><td class="heatmap-cell"><div><strong>00</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>01</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>02</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>03</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>04</strong></div><small>0.99%</small></td><td class="heatmap-cell"><div><strong>05</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>06</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>07</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>08</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>09</strong></div><small>1.00%</small></td></tr><tr><th>Chục 1</th><td class="heatmap-cell"><div><strong>10</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>11</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>12</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>13</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>14</strong></div><small>0.99%</small></td><td class="heatmap-cell"><div><strong>15</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>16</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>17</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>18</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>19</strong></div><small>1.00%</small></td></tr><tr><th>Chục 2</th><td class="heatmap-cell"><div><strong>20</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>21</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>22</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>23</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>24</strong></div><small>0.99%</small></td><td class="heatmap-cell"><div><strong>25</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>26</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>27</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>28</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>29</strong></div><small>1.00%</small></td></tr><tr><th>Chục 3</th><td class="heatmap-cell"><div><strong>30</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>31</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>32</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>33</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>34</strong></div><small>0.99%</small></td><td class="heatmap-cell"><div><strong>35</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>36</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>37</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>38</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>39</strong></div><small>1.00%</small></td></tr><tr><th>Chục 4</th><td class="heatmap-cell"><div><strong>40</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>41</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>42</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>43</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>44</strong></div><small>0.99%</small></td><td class="heatmap-cell"><div><strong>45</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>46</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>47</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>48</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>49</strong></div><small>1.00%</small></td></tr><tr><th>Chục 5</th><td class="heatmap-cell"><div><strong>50</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>51</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>52</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>53</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>54</strong></div><small>0.99%</small></td><td class="heatmap-cell"><div><strong>55</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>56</strong></div><small>1.00%</small></td><td class="heatmap-cell heatmap-recommended heatmap-sweet5 heatmap-sweet5-satellite"><div><strong>57</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>58</strong></div><small>1.00%</small></td><td class="heatmap-cell heatmap-recommended heatmap-sweet5 heatmap-sweet5-satellite"><div><strong>59</strong></div><small>1.00%</small></td></tr><tr><th>Chục 6</th><td class="heatmap-cell"><div><strong>60</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>61</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>62</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>63</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>64</strong></div><small>0.99%</small></td><td class="heatmap-cell"><div><strong>65</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>66</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>67</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>68</strong></div><small>1.00%</small></td><td class="heatmap-cell heatmap-recommended heatmap-sweet5 heatmap-sweet5-satellite"><div><strong>69</strong></div><small>1.00%</small></td></tr><tr><th>Chục 7</th><td class="heatmap-cell"><div><strong>70</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>71</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>72</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>73</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>74</strong></div><small>0.99%</small></td><td class="heatmap-cell"><div><strong>75</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>76</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>77</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>78</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>79</strong></div><small>1.00%</small></td></tr><tr><th>Chục 8</th><td class="heatmap-cell heatmap-recommended"><div><strong>80</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>81</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>82</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>83</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>84</strong></div><small>0.99%</small></td><td class="heatmap-cell heatmap-recommended"><div><strong>85</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>86</strong></div><small>1.00%</small></td><td class="heatmap-cell heatmap-recommended heatmap-sweet5"><div><strong>87</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>88</strong></div><small>1.00%</small></td><td class="heatmap-cell heatmap-recommended heatmap-sweet5"><div><strong>89</strong></div><small>1.00%</small></td></tr><tr><th>Chục 9</th><td class="heatmap-cell"><div><strong>90</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>91</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>92</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>93</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>94</strong></div><small>0.99%</small></td><td class="heatmap-cell"><div><strong>95</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>96</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>97</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>98</strong></div><small>1.00%</small></td><td class="heatmap-cell"><div><strong>99</strong></div><small>1.00%</small></td></tr></tbody>
+      </table>
+    </div>
+    <h3>Bảng So Sánh Trực Diện Toàn Bộ Phương Án Ghép Số Ngọt (Sweet-Spot Ticket Configs: 2x2, sweet_5, 1x4, 4x1, 3x3, Hybrid)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Mã Cấu Hình</th>
+            <th class="left">Quy Tắc Ghép Bóng</th>
+            <th>Số Lượng</th>
+            <th class="left">Danh Sách Bộ Số Cụ Thể</th>
+            <th>Vốn Chuẩn 1.0x</th>
+            <th>Xác Suất 1 Giải</th>
+            <th>Xác Suất Nổ ≥1 Nháy / 18 Giải</th>
+            <th>Số Lô / 30 Kỳ (vs Hòa Vốn)</th>
+            <th>Tỷ Lệ Ngày Thắng</th>
+            <th>OOS ROI 3 Năm</th>
+            <th>Vai Trò</th>
+          </tr>
+        </thead>
+        <tbody><tr><td><code>2x2</code></td><td class="left">Bộ 2x2 = 4 số (1.0đ/số)</td><td>4 số</td><td class="left"><strong>57, 59, 87, 89</strong></td><td>4.0đ<br/><small>(72,000 VNĐ / 72.000đ/ngày)</small></td><td>4.01%</td><td><strong>52.16%</strong><br/><small>(Lý thuyết: 52.04%)</small></td><td>20.34 / 24.69 lô</td><td>47.57%</td><td class="neg">-17.62%</td><td><span class="badge badge-blue">Tham Khảo</span></td></tr><tr><td><code>sweet_5</code></td><td class="left">Bộ 5 số Điểm Ngọt Bà Cô (4 số 2x2 + 1 số Vệ tinh đỉnh = 5 số, 1.0đ/số)</td><td>5 số</td><td class="left"><strong>57, 59, 69, 87, 89</strong><br/><small>Lõi 2x2: 57, 59, 87, 89 + Vệ tinh: <code>69</code></small></td><td>5.0đ<br/><small>(90,000 VNĐ / 90.000đ/ngày)</small></td><td>5.02%</td><td><strong>60.41%</strong><br/><small>(Lý thuyết: 60.28%)</small></td><td>26.74 / 30.86 lô</td><td>58.80%</td><td class="neg">-13.34%</td><td><span class="badge badge-green">🎯 Điểm Ngọt Bà Cô (5 Số)</span></td></tr><tr><td><code>1x4</code></td><td class="left">Bộ 1x4 = 4 số (1.0đ/số)</td><td>4 số</td><td class="left"><strong>80, 85, 87, 89</strong></td><td>4.0đ<br/><small>(72,000 VNĐ / 72.000đ/ngày)</small></td><td>4.01%</td><td><strong>52.14%</strong></td><td>21.46 / 24.69 lô</td><td>51.31%</td><td class="neg">-13.06%</td><td><span class="badge badge-green">⭐ Khuyến Nghị Chính</span></td></tr><tr><td><code>4x1</code></td><td class="left">Bộ 4x1 = 4 số (1.0đ/số)</td><td>4 số</td><td class="left"><strong>29, 59, 69, 89</strong></td><td>4.0đ<br/><small>(72,000 VNĐ / 72.000đ/ngày)</small></td><td>4.01%</td><td><strong>52.17%</strong></td><td>21.57 / 24.69 lô</td><td>50.94%</td><td class="neg">-12.61%</td><td><span class="badge badge-blue">Tham Khảo</span></td></tr><tr><td><code>3x3</code></td><td class="left">Bộ 3x3 = 9 số (1.0đ/số)</td><td>9 số</td><td class="left"><strong>55, 57, 59, 65, 67, 69, 85, 87, 89</strong></td><td>9.0đ<br/><small>(162,000 VNĐ / 162.000đ/ngày)</small></td><td>9.03%</td><td><strong>81.78%</strong></td><td>48.54 / 55.54 lô</td><td>50.19%</td><td class="neg">-12.61%</td><td><span class="badge badge-blue">Tham Khảo</span></td></tr><tr><td><code>core_2x2_sat_3x3</code></td><td class="left">Core 2x2 (1.0đ) + Satellite 3x3 (0.5đ)</td><td>9 số</td><td class="left"><strong>Lõi (1.0x):</strong> 57, 59, 87, 89<br/><small><strong>Vệ tinh (0.5x):</strong> 55, 65, 67, 69, 85</small></td><td>6.5đ<br/><small>(117,000 VNĐ / 117.000đ/ngày)</small></td><td>6.52%</td><td><strong>70.29%</strong></td><td>34.44 / 40.11 lô</td><td>38.58%</td><td class="neg">-14.15%</td><td><span class="badge badge-blue">Tham Khảo</span></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="section-4-capital-guidance" class="card">
+    <h2>Khu vực 4 — Bảng Tư Vấn Đi Vốn CPPI / House-Money &amp; Kỷ Luật Tiền Chợ Đều Tay 1.0x</h2>
+    <div class="callout good">
+      <strong>🛡️ Kỷ luật Bảo toàn 100% Vốn gốc (CPPI / House-Money Gate 5 &amp; Gate 6):</strong> Vốn gốc Quỹ Chuẩn bất khả xâm phạm <code>W0 = 1,000,000 VNĐ (1.000.000đ)</code>. Áp dụng <strong>Lịch Chơi 5/2 &amp; Điểm Ngọt Đều Tay 1.0x</strong>: Khóa cứng hệ số đi vốn tối đa <code>1.00x</code> vào 5 ngày chơi và <code>0.00x</code> vào 2 ngày nghỉ định kỳ; tuyệt đối không nâng hệ số hay gấp thếp dù Quỹ Lãi Ròng đang dương lớn.<br/>
+      <strong>Giải trình đi vốn hôm nay:</strong> Thực thi kỷ luật BÁO NGHỈ (0.00x — Nghỉ định kỳ Lịch Chơi 5/2 theo độ cân bằng lồng cầu hoặc đứng ngoài bảo toàn vốn). Khóa phanh tiền mặt 0.0x (cược 0 VNĐ) để bảo toàn 100% số dư 6,146,000 VNĐ.
+    </div>
+    <h3>🛡️ Kỷ Luật Tiền Chợ Đều Tay 1.0x (So sánh Bộ 4 số 2x2 &amp; Bộ 5 số sweet_5 ở mức 1.0x và 2.0x — Tuyệt đối không gấp thếp)</h3>
+    <div class="callout warn">
+      <strong>Quy tắc Tiền Chợ Xác Suất (Lịch 5/2 — Tuyệt đối không gấp thếp):</strong> Đánh đều tay 5 ngày/tuần ở hệ số cố định <code>1.0x</code> (hoặc quy mô gia đình cố định <code>2.0x</code>), nghỉ định kỳ <code>0.0x</code> vào 2 ngày lồng cầu cân bằng nhất tuần. Hoàn vốn + cà phê ở ngày nổ 1 nháy; thu tiền chợ ở ngày nổ 2–3 nháy; <strong>tuyệt đối không gấp thếp sau ngày trượt</strong>.
+    </div>
+    <div class="table-wrap">
+      <table id="flat-1x-grocery-comparison-table">
+        <thead>
+          <tr>
+            <th class="left">Cấu Hình Điểm Ngọt &amp; Bộ Số</th>
+            <th>Số Lượng</th>
+            <th>Tỷ Lệ Ngày Có Lời (K ≥ 1)</th>
+            <th>Xác Suất Nổ ≥ 2 Nháy (Thu Tiền Chợ)</th>
+            <th>Vốn Ngày 1.0x (18.000đ/số)</th>
+            <th>Lãi Ròng 1 Nháy (1.0x)</th>
+            <th>Lãi Ròng 2 Nháy (1.0x)</th>
+            <th>Quy Mô Gia Đình 2.0x (36.000đ/số — Đều Tay)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left"><strong>Bộ 4 số Chuẩn (<code>2x2</code>)</strong><br/><small>Số: <code>57, 59, 87, 89</code></small></td>
+            <td>4 số</td>
+            <td><strong>52.04%</strong></td>
+            <td>16.13%</td>
+            <td><strong>72.000đ</strong><br/><small>(72,000 VNĐ)</small></td>
+            <td class="pos"><strong>+27.500đ</strong><br/><small>(+27,500 VNĐ)</small></td>
+            <td class="pos"><strong>+127.000đ</strong><br/><small>(+127,000 VNĐ)</small></td>
+            <td>Vốn <strong>144.000đ/ngày</strong> (144,000 VNĐ)<br/><small>1 nháy: <span class="pos">+55.000đ</span> (+55,000đ) • 2 nháy: <span class="pos"><strong>+254.000đ</strong></span> (+254,000đ)</small></td>
+          </tr>
+          <tr>
+            <td class="left"><strong>Bộ 5 số Điểm Ngọt Bà Cô (<code>sweet_5</code>)</strong><br/><small>Số: <code>57, 59, 69, 87, 89</code></small></td>
+            <td>5 số</td>
+            <td><strong>60.28%</strong></td>
+            <td>22.65%</td>
+            <td><strong>90.000đ</strong><br/><small>(90,000 VNĐ)</small></td>
+            <td class="pos"><strong>+9.500đ</strong><br/><small>(+9,500 VNĐ)</small></td>
+            <td class="pos"><strong>+109.000đ</strong><br/><small>(+109,000 VNĐ)</small></td>
+            <td>Vốn <strong>180.000đ/ngày</strong> (180,000 VNĐ)<br/><small>1 nháy: <span class="pos">+19.000đ</span> (+19,000đ) • 2 nháy: <span class="pos"><strong>+218.000đ</strong></span> (+218,000đ)</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Bảng Quy Đổi Tiền Cược Mẫu Theo 4 Mức Vốn Tham Chiếu</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="left">Quy Mô Vốn Gia Đình Mẫu</th>
+            <th>Tỷ Lệ Quy Mô (κ)</th>
+            <th>Hệ Số Hôm Nay (m_D)</th>
+            <th>Tiền Cược / 1 Số</th>
+            <th>Tổng Tiền Cược / Ngày</th>
+            <th>Tiền Thu / 1 Nháy Nổ</th>
+            <th>Lãi Ròng Nổ 1 Nháy</th>
+            <th>Lãi Ròng Nổ 2 Nháy</th>
+            <th>Lãi Ròng Nổ 3 Nháy</th>
+          </tr>
+        </thead>
+        <tbody><tr><td class="left"><strong>Vốn 500k</strong><br/><small>500,000 VNĐ (500.000đ)</small></td><td>0.50x</td><td><strong>0.00x</strong></td><td>0 VNĐ/số</td><td><strong>0 VNĐ</strong></td><td>0 VNĐ/nháy</td><td class="pos">+0 VNĐ</td><td class="pos">+0 VNĐ</td><td class="pos">+0 VNĐ</td></tr><tr><td class="left"><strong>Vốn 1 Triệu</strong><br/><small>1,000,000 VNĐ (1.000.000đ)</small></td><td>1.00x</td><td><strong>0.00x</strong></td><td>0 VNĐ/số</td><td><strong>0 VNĐ</strong></td><td>0 VNĐ/nháy</td><td class="pos">+0 VNĐ</td><td class="pos">+0 VNĐ</td><td class="pos">+0 VNĐ</td></tr><tr><td class="left"><strong>Vốn 2 Triệu</strong><br/><small>2,000,000 VNĐ (2.000.000đ)</small></td><td>2.00x</td><td><strong>0.00x</strong></td><td>0 VNĐ/số</td><td><strong>0 VNĐ</strong></td><td>0 VNĐ/nháy</td><td class="pos">+0 VNĐ</td><td class="pos">+0 VNĐ</td><td class="pos">+0 VNĐ</td></tr><tr><td class="left"><strong>Vốn 5 Triệu</strong><br/><small>5,000,000 VNĐ (5.000.000đ)</small></td><td>5.00x</td><td><strong>0.00x</strong></td><td>0 VNĐ/số</td><td><strong>0 VNĐ</strong></td><td>0 VNĐ/nháy</td><td class="pos">+0 VNĐ</td><td class="pos">+0 VNĐ</td><td class="pos">+0 VNĐ</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="section-5-pipeline-audit-and-ledger" class="card">
+    <h2>Khu vực 5 — Nhật Ký Thu Thập Dữ Liệu (Data Pipeline Audit), Biểu Đồ Đường Cong Vốn &amp; Sổ Cái Đối Soát Quỹ Chuẩn (1.000.000 VNĐ)</h2>
+    <div class="grid-4" style="margin-bottom: 16px;">
+      <div class="kpi-box">
+        <div class="kpi-label">Trạng Thái DataSchemaGate (35 Đài)</div>
+        <div class="kpi-value" style="color: var(--green);">PASS 100% (35/35 Đài)</div>
+        <div style="font-size: 0.84rem; color: var(--muted);">Failover dự phòng: 0 đài</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Số Dư Quỹ Chuẩn Hiện Tại (W_t)</div>
+        <div class="kpi-value">6,146,000 VNĐ</div>
+        <div style="font-size: 0.84rem; color: var(--muted);">Vốn gốc W0 = 1,000,000 VNĐ</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Quỹ Lãi Ròng House-Money (C_t)</div>
+        <div class="kpi-value" style="color: var(--green);">5,146,000 VNĐ</div>
+        <div style="font-size: 0.84rem; color: var(--muted);">Lãi/Lỗ lũy kế: +5,146,000 VNĐ</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Sụt Giảm Tối Đa (Max Drawdown)</div>
+        <div class="kpi-value">432,000 VNĐ</div>
+        <div style="font-size: 0.84rem; color: var(--muted);">Đánh 192 ngày • Nghỉ 142 ngày</div>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>🔍 Nhật ký kiểm định đường ống dữ liệu (2026-11-30T05:00:00+07:00):</strong> Đã kiểm định thực tế thư mục data/raw_all: 35/35 đài hợp lệ qua DataSchemaGate &amp; SHA-256 (kỳ trước gần nhất=2026-11-29). | Kỳ mở thưởng đã chốt gần nhất: <code>2026-11-29</code> | Chữ ký SHA-256 Sổ cái: <code>fe2f869bc445dd708ced15bc...</code>
+    </div>
+    <h3>Biểu Đồ Đường Cong Vốn Lũy Kế Của Quỹ Chuẩn Tham Chiếu (1.000.000 VNĐ)</h3>
+    <svg viewBox="0 0 920 280" width="100%" height="280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ Đường cong Vốn Quỹ Chuẩn 1.000.000 VNĐ">
+  <rect x="0" y="0" width="920" height="280" rx="10" fill="#0b1324" stroke="#334155" stroke-width="1" />
+  <line x1="88" y1="213.8" x2="888" y2="213.8" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6,4" />
+  <text x="80" y="217.8" fill="#fbbf24" font-size="11" text-anchor="end">W0 1,000,000đ</text>
+  <polygon points="88.0,238.0 88.0,213.8 90.4,212.9 92.8,205.9 95.2,200.0 97.6,200.0 100.0,198.7 102.4,197.7 104.8,197.7 107.2,196.4 109.6,195.1 112.0,180.0 114.4,180.0 116.8,178.7 119.2,178.7 121.6,178.7 124.0,182.0 126.4,185.4 128.8,185.4 131.2,185.4 133.6,184.1 136.0,184.1 138.5,184.1 140.9,184.1 143.3,182.8 145.7,181.6 148.1,181.6 150.5,184.9 152.9,184.9 155.3,184.9 157.7,184.9 160.1,188.2 162.5,191.6 164.9,191.6 167.3,185.7 169.7,185.7 172.1,185.7 174.5,179.8 176.9,178.5 179.3,181.9 181.7,181.9 184.1,185.2 186.5,185.2 188.9,185.2 191.3,188.5 193.7,187.3 196.1,181.4 198.5,181.4 200.9,180.1 203.3,180.1 205.7,180.1 208.1,178.8 210.5,182.2 212.9,180.9 215.3,180.9 217.7,184.2 220.1,184.2 222.5,184.2 224.9,173.7 227.3,172.4 229.7,171.2 232.1,171.2 234.5,174.5 236.9,176.7 239.4,176.7 241.8,175.4 244.2,174.2 246.6,172.9 249.0,172.9 251.4,176.2 253.8,178.5 256.2,178.5 258.6,172.6 261.0,162.1 263.4,160.8 265.8,160.8 268.2,159.5 270.6,159.5 273.0,159.5 275.4,162.8 277.8,166.2 280.2,164.9 282.6,164.9 285.0,163.6 287.4,166.4 289.8,166.4 292.2,165.1 294.6,159.2 297.0,158.0 299.4,158.0 301.8,161.3 304.2,160.5 306.6,160.5 309.0,154.6 311.4,148.7 313.8,142.8 316.2,142.8 318.6,146.1 321.0,148.3 323.4,148.3 325.8,147.1 328.2,145.8 330.6,149.1 333.0,149.1 335.4,134.0 337.8,134.0 340.3,134.0 342.7,137.3 345.1,136.1 347.5,130.2 349.9,130.2 352.3,128.9 354.7,128.9 357.1,128.9 359.5,132.2 361.9,135.6 364.3,129.7 366.7,129.7 369.1,133.0 371.5,133.0 373.9,133.0 376.3,136.4 378.7,139.7 381.1,138.4 383.5,138.4 385.9,137.1 388.3,137.1 390.7,137.1 393.1,135.9 395.5,134.6 397.9,137.9 400.3,137.9 402.7,136.7 405.1,136.7 407.5,136.7 409.9,140.0 412.3,134.1 414.7,132.8 417.1,132.8 419.5,131.5 421.9,130.5 424.3,130.5 426.7,133.8 429.1,127.9 431.5,122.0 433.9,122.0 436.3,125.4 438.8,128.2 441.2,128.2 443.6,131.5 446.0,134.8 448.4,133.6 450.8,133.6 453.2,132.3 455.6,134.5 458.0,134.5 460.4,133.2 462.8,127.4 465.2,121.5 467.6,121.5 470.0,124.8 472.4,127.0 474.8,127.0 477.2,125.7 479.6,124.5 482.0,127.8 484.4,127.8 486.8,126.5 489.2,126.5 491.6,126.5 494.0,125.3 496.4,128.6 498.8,127.3 501.2,127.3 503.6,130.7 506.0,130.7 508.4,130.7 510.8,129.4 513.2,128.1 515.6,126.8 518.0,126.8 520.4,130.2 522.8,130.2 525.2,130.2 527.6,133.5 530.0,127.6 532.4,131.0 534.8,131.0 537.2,131.0 539.7,131.0 542.1,131.0 544.5,129.7 546.9,128.4 549.3,122.5 551.7,122.5 554.1,125.9 556.5,125.9 558.9,125.9 561.3,124.6 563.7,127.9 566.1,126.7 568.5,126.7 570.9,120.8 573.3,120.8 575.7,120.8 578.1,124.1 580.5,113.6 582.9,107.7 585.3,107.7 587.7,106.4 590.1,106.4 592.5,106.4 594.9,95.9 597.3,94.6 599.7,98.0 602.1,98.0 604.5,96.7 606.9,96.7 609.3,96.7 611.7,100.0 614.1,98.7 616.5,92.8 618.9,92.8 621.3,96.2 623.7,96.2 626.1,96.2 628.5,91.3 630.9,90.0 633.3,93.3 635.7,93.3 638.2,92.1 640.6,92.1 643.0,92.1 645.4,95.4 647.8,94.1 650.2,92.9 652.6,92.9 655.0,87.0 657.4,87.0 659.8,87.0 662.2,87.0 664.6,85.7 667.0,84.4 669.4,84.4 671.8,83.1 674.2,83.1 676.6,83.1 679.0,83.1 681.4,81.8 683.8,76.0 686.2,76.0 688.6,79.3 691.0,79.3 693.4,79.3 695.8,79.3 698.2,82.6 700.6,81.4 703.0,81.4 705.4,84.7 707.8,84.7 710.2,84.7 712.6,84.7 715.0,83.4 717.4,77.5 719.8,77.5 722.2,76.3 724.6,76.3 727.0,76.3 729.4,76.3 731.8,79.6 734.2,78.3 736.6,78.3 739.1,72.4 741.5,72.4 743.9,72.4 746.3,72.4 748.7,66.5 751.1,65.2 753.5,65.2 755.9,64.0 758.3,64.0 760.7,64.0 763.1,64.0 765.5,67.3 767.9,66.0 770.3,66.0 772.7,69.4 775.1,69.4 777.5,69.4 779.9,69.4 782.3,72.7 784.7,76.1 787.1,76.1 789.5,70.2 791.9,70.2 794.3,70.2 796.7,70.2 799.1,68.9 801.5,67.6 803.9,67.6 806.3,61.7 808.7,61.7 811.1,61.7 813.5,61.7 815.9,63.9 818.3,60.0 820.7,62.2 823.1,62.2 825.5,58.3 827.9,54.4 830.3,54.4 832.7,53.5 835.1,55.8 837.5,58.0 840.0,60.2 842.4,62.4 844.8,64.7 847.2,64.7 849.6,64.7 852.0,66.9 854.4,63.0 856.8,62.1 859.2,61.3 861.6,57.3 864.0,57.3 866.4,56.5 868.8,58.7 871.2,54.8 873.6,57.0 876.0,56.2 878.4,56.2 880.8,56.2 883.2,56.2 885.6,52.2 888.0,54.5 888.0,238.0" fill="rgba(34, 197, 94, 0.14)" />
+  <polyline fill="none" stroke="#22c55e" stroke-width="2.6" points="88.0,213.8 90.4,212.9 92.8,205.9 95.2,200.0 97.6,200.0 100.0,198.7 102.4,197.7 104.8,197.7 107.2,196.4 109.6,195.1 112.0,180.0 114.4,180.0 116.8,178.7 119.2,178.7 121.6,178.7 124.0,182.0 126.4,185.4 128.8,185.4 131.2,185.4 133.6,184.1 136.0,184.1 138.5,184.1 140.9,184.1 143.3,182.8 145.7,181.6 148.1,181.6 150.5,184.9 152.9,184.9 155.3,184.9 157.7,184.9 160.1,188.2 162.5,191.6 164.9,191.6 167.3,185.7 169.7,185.7 172.1,185.7 174.5,179.8 176.9,178.5 179.3,181.9 181.7,181.9 184.1,185.2 186.5,185.2 188.9,185.2 191.3,188.5 193.7,187.3 196.1,181.4 198.5,181.4 200.9,180.1 203.3,180.1 205.7,180.1 208.1,178.8 210.5,182.2 212.9,180.9 215.3,180.9 217.7,184.2 220.1,184.2 222.5,184.2 224.9,173.7 227.3,172.4 229.7,171.2 232.1,171.2 234.5,174.5 236.9,176.7 239.4,176.7 241.8,175.4 244.2,174.2 246.6,172.9 249.0,172.9 251.4,176.2 253.8,178.5 256.2,178.5 258.6,172.6 261.0,162.1 263.4,160.8 265.8,160.8 268.2,159.5 270.6,159.5 273.0,159.5 275.4,162.8 277.8,166.2 280.2,164.9 282.6,164.9 285.0,163.6 287.4,166.4 289.8,166.4 292.2,165.1 294.6,159.2 297.0,158.0 299.4,158.0 301.8,161.3 304.2,160.5 306.6,160.5 309.0,154.6 311.4,148.7 313.8,142.8 316.2,142.8 318.6,146.1 321.0,148.3 323.4,148.3 325.8,147.1 328.2,145.8 330.6,149.1 333.0,149.1 335.4,134.0 337.8,134.0 340.3,134.0 342.7,137.3 345.1,136.1 347.5,130.2 349.9,130.2 352.3,128.9 354.7,128.9 357.1,128.9 359.5,132.2 361.9,135.6 364.3,129.7 366.7,129.7 369.1,133.0 371.5,133.0 373.9,133.0 376.3,136.4 378.7,139.7 381.1,138.4 383.5,138.4 385.9,137.1 388.3,137.1 390.7,137.1 393.1,135.9 395.5,134.6 397.9,137.9 400.3,137.9 402.7,136.7 405.1,136.7 407.5,136.7 409.9,140.0 412.3,134.1 414.7,132.8 417.1,132.8 419.5,131.5 421.9,130.5 424.3,130.5 426.7,133.8 429.1,127.9 431.5,122.0 433.9,122.0 436.3,125.4 438.8,128.2 441.2,128.2 443.6,131.5 446.0,134.8 448.4,133.6 450.8,133.6 453.2,132.3 455.6,134.5 458.0,134.5 460.4,133.2 462.8,127.4 465.2,121.5 467.6,121.5 470.0,124.8 472.4,127.0 474.8,127.0 477.2,125.7 479.6,124.5 482.0,127.8 484.4,127.8 486.8,126.5 489.2,126.5 491.6,126.5 494.0,125.3 496.4,128.6 498.8,127.3 501.2,127.3 503.6,130.7 506.0,130.7 508.4,130.7 510.8,129.4 513.2,128.1 515.6,126.8 518.0,126.8 520.4,130.2 522.8,130.2 525.2,130.2 527.6,133.5 530.0,127.6 532.4,131.0 534.8,131.0 537.2,131.0 539.7,131.0 542.1,131.0 544.5,129.7 546.9,128.4 549.3,122.5 551.7,122.5 554.1,125.9 556.5,125.9 558.9,125.9 561.3,124.6 563.7,127.9 566.1,126.7 568.5,126.7 570.9,120.8 573.3,120.8 575.7,120.8 578.1,124.1 580.5,113.6 582.9,107.7 585.3,107.7 587.7,106.4 590.1,106.4 592.5,106.4 594.9,95.9 597.3,94.6 599.7,98.0 602.1,98.0 604.5,96.7 606.9,96.7 609.3,96.7 611.7,100.0 614.1,98.7 616.5,92.8 618.9,92.8 621.3,96.2 623.7,96.2 626.1,96.2 628.5,91.3 630.9,90.0 633.3,93.3 635.7,93.3 638.2,92.1 640.6,92.1 643.0,92.1 645.4,95.4 647.8,94.1 650.2,92.9 652.6,92.9 655.0,87.0 657.4,87.0 659.8,87.0 662.2,87.0 664.6,85.7 667.0,84.4 669.4,84.4 671.8,83.1 674.2,83.1 676.6,83.1 679.0,83.1 681.4,81.8 683.8,76.0 686.2,76.0 688.6,79.3 691.0,79.3 693.4,79.3 695.8,79.3 698.2,82.6 700.6,81.4 703.0,81.4 705.4,84.7 707.8,84.7 710.2,84.7 712.6,84.7 715.0,83.4 717.4,77.5 719.8,77.5 722.2,76.3 724.6,76.3 727.0,76.3 729.4,76.3 731.8,79.6 734.2,78.3 736.6,78.3 739.1,72.4 741.5,72.4 743.9,72.4 746.3,72.4 748.7,66.5 751.1,65.2 753.5,65.2 755.9,64.0 758.3,64.0 760.7,64.0 763.1,64.0 765.5,67.3 767.9,66.0 770.3,66.0 772.7,69.4 775.1,69.4 777.5,69.4 779.9,69.4 782.3,72.7 784.7,76.1 787.1,76.1 789.5,70.2 791.9,70.2 794.3,70.2 796.7,70.2 799.1,68.9 801.5,67.6 803.9,67.6 806.3,61.7 808.7,61.7 811.1,61.7 813.5,61.7 815.9,63.9 818.3,60.0 820.7,62.2 823.1,62.2 825.5,58.3 827.9,54.4 830.3,54.4 832.7,53.5 835.1,55.8 837.5,58.0 840.0,60.2 842.4,62.4 844.8,64.7 847.2,64.7 849.6,64.7 852.0,66.9 854.4,63.0 856.8,62.1 859.2,61.3 861.6,57.3 864.0,57.3 866.4,56.5 868.8,58.7 871.2,54.8 873.6,57.0 876.0,56.2 878.4,56.2 880.8,56.2 883.2,56.2 885.6,52.2 888.0,54.5" />
+  <circle cx="88.0" cy="213.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>Khởi tạo: 1,000,000 VNĐ</title></circle>
+  <circle cx="90.4" cy="212.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-01: 1,027,500 VNĐ</title></circle>
+  <circle cx="92.8" cy="205.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-02: 1,254,000 VNĐ</title></circle>
+  <circle cx="95.2" cy="200.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-03: 1,444,500 VNĐ</title></circle>
+  <circle cx="97.6" cy="200.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-04: 1,444,500 VNĐ</title></circle>
+  <circle cx="100.0" cy="198.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-05: 1,485,750 VNĐ</title></circle>
+  <circle cx="102.4" cy="197.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-06: 1,520,125 VNĐ</title></circle>
+  <circle cx="104.8" cy="197.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-07: 1,520,125 VNĐ</title></circle>
+  <circle cx="107.2" cy="196.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-08: 1,561,375 VNĐ</title></circle>
+  <circle cx="109.6" cy="195.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-09: 1,602,625 VNĐ</title></circle>
+  <circle cx="112.0" cy="180.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-10: 2,091,625 VNĐ</title></circle>
+  <circle cx="114.4" cy="180.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-11: 2,091,625 VNĐ</title></circle>
+  <circle cx="116.8" cy="178.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-12: 2,132,875 VNĐ</title></circle>
+  <circle cx="119.2" cy="178.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-13: 2,132,875 VNĐ</title></circle>
+  <circle cx="121.6" cy="178.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-14: 2,132,875 VNĐ</title></circle>
+  <circle cx="124.0" cy="182.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-15: 2,024,875 VNĐ</title></circle>
+  <circle cx="126.4" cy="185.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-16: 1,916,875 VNĐ</title></circle>
+  <circle cx="128.8" cy="185.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-17: 1,916,875 VNĐ</title></circle>
+  <circle cx="131.2" cy="185.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-18: 1,916,875 VNĐ</title></circle>
+  <circle cx="133.6" cy="184.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-19: 1,958,125 VNĐ</title></circle>
+  <circle cx="136.0" cy="184.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-20: 1,958,125 VNĐ</title></circle>
+  <circle cx="138.5" cy="184.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-21: 1,958,125 VNĐ</title></circle>
+  <circle cx="140.9" cy="184.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-22: 1,958,125 VNĐ</title></circle>
+  <circle cx="143.3" cy="182.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-23: 1,999,375 VNĐ</title></circle>
+  <circle cx="145.7" cy="181.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-24: 2,040,625 VNĐ</title></circle>
+  <circle cx="148.1" cy="181.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-25: 2,040,625 VNĐ</title></circle>
+  <circle cx="150.5" cy="184.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-26: 1,932,625 VNĐ</title></circle>
+  <circle cx="152.9" cy="184.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-27: 1,932,625 VNĐ</title></circle>
+  <circle cx="155.3" cy="184.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-28: 1,932,625 VNĐ</title></circle>
+  <circle cx="157.7" cy="184.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-29: 1,932,625 VNĐ</title></circle>
+  <circle cx="160.1" cy="188.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-30: 1,824,625 VNĐ</title></circle>
+  <circle cx="162.5" cy="191.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-01-31: 1,716,625 VNĐ</title></circle>
+  <circle cx="164.9" cy="191.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-01: 1,716,625 VNĐ</title></circle>
+  <circle cx="167.3" cy="185.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-02: 1,907,125 VNĐ</title></circle>
+  <circle cx="169.7" cy="185.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-03: 1,907,125 VNĐ</title></circle>
+  <circle cx="172.1" cy="185.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-04: 1,907,125 VNĐ</title></circle>
+  <circle cx="174.5" cy="179.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-05: 2,097,625 VNĐ</title></circle>
+  <circle cx="176.9" cy="178.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-06: 2,138,875 VNĐ</title></circle>
+  <circle cx="179.3" cy="181.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-07: 2,030,875 VNĐ</title></circle>
+  <circle cx="181.7" cy="181.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-08: 2,030,875 VNĐ</title></circle>
+  <circle cx="184.1" cy="185.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-09: 1,922,875 VNĐ</title></circle>
+  <circle cx="186.5" cy="185.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-10: 1,922,875 VNĐ</title></circle>
+  <circle cx="188.9" cy="185.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-11: 1,922,875 VNĐ</title></circle>
+  <circle cx="191.3" cy="188.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-12: 1,814,875 VNĐ</title></circle>
+  <circle cx="193.7" cy="187.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-13: 1,856,125 VNĐ</title></circle>
+  <circle cx="196.1" cy="181.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-14: 2,046,625 VNĐ</title></circle>
+  <circle cx="198.5" cy="181.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-15: 2,046,625 VNĐ</title></circle>
+  <circle cx="200.9" cy="180.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-16: 2,087,875 VNĐ</title></circle>
+  <circle cx="203.3" cy="180.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-17: 2,087,875 VNĐ</title></circle>
+  <circle cx="205.7" cy="180.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-18: 2,087,875 VNĐ</title></circle>
+  <circle cx="208.1" cy="178.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-19: 2,129,125 VNĐ</title></circle>
+  <circle cx="210.5" cy="182.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-20: 2,021,125 VNĐ</title></circle>
+  <circle cx="212.9" cy="180.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-21: 2,062,375 VNĐ</title></circle>
+  <circle cx="215.3" cy="180.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-22: 2,062,375 VNĐ</title></circle>
+  <circle cx="217.7" cy="184.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-23: 1,954,375 VNĐ</title></circle>
+  <circle cx="220.1" cy="184.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-24: 1,954,375 VNĐ</title></circle>
+  <circle cx="222.5" cy="184.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-25: 1,954,375 VNĐ</title></circle>
+  <circle cx="224.9" cy="173.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-26: 2,294,125 VNĐ</title></circle>
+  <circle cx="227.3" cy="172.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-27: 2,335,375 VNĐ</title></circle>
+  <circle cx="229.7" cy="171.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-02-28: 2,376,625 VNĐ</title></circle>
+  <circle cx="232.1" cy="171.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-01: 2,376,625 VNĐ</title></circle>
+  <circle cx="234.5" cy="174.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-02: 2,268,625 VNĐ</title></circle>
+  <circle cx="236.9" cy="176.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-03: 2,196,625 VNĐ</title></circle>
+  <circle cx="239.4" cy="176.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-04: 2,196,625 VNĐ</title></circle>
+  <circle cx="241.8" cy="175.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-05: 2,237,875 VNĐ</title></circle>
+  <circle cx="244.2" cy="174.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-06: 2,279,125 VNĐ</title></circle>
+  <circle cx="246.6" cy="172.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-07: 2,320,375 VNĐ</title></circle>
+  <circle cx="249.0" cy="172.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-08: 2,320,375 VNĐ</title></circle>
+  <circle cx="251.4" cy="176.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-09: 2,212,375 VNĐ</title></circle>
+  <circle cx="253.8" cy="178.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-10: 2,140,375 VNĐ</title></circle>
+  <circle cx="256.2" cy="178.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-11: 2,140,375 VNĐ</title></circle>
+  <circle cx="258.6" cy="172.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-12: 2,330,875 VNĐ</title></circle>
+  <circle cx="261.0" cy="162.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-13: 2,670,625 VNĐ</title></circle>
+  <circle cx="263.4" cy="160.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-14: 2,711,875 VNĐ</title></circle>
+  <circle cx="265.8" cy="160.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-15: 2,711,875 VNĐ</title></circle>
+  <circle cx="268.2" cy="159.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-16: 2,753,125 VNĐ</title></circle>
+  <circle cx="270.6" cy="159.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-17: 2,753,125 VNĐ</title></circle>
+  <circle cx="273.0" cy="159.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-18: 2,753,125 VNĐ</title></circle>
+  <circle cx="275.4" cy="162.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-19: 2,645,125 VNĐ</title></circle>
+  <circle cx="277.8" cy="166.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-20: 2,537,125 VNĐ</title></circle>
+  <circle cx="280.2" cy="164.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-21: 2,578,375 VNĐ</title></circle>
+  <circle cx="282.6" cy="164.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-22: 2,578,375 VNĐ</title></circle>
+  <circle cx="285.0" cy="163.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-23: 2,619,625 VNĐ</title></circle>
+  <circle cx="287.4" cy="166.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-24: 2,529,625 VNĐ</title></circle>
+  <circle cx="289.8" cy="166.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-25: 2,529,625 VNĐ</title></circle>
+  <circle cx="292.2" cy="165.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-26: 2,570,875 VNĐ</title></circle>
+  <circle cx="294.6" cy="159.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-27: 2,761,375 VNĐ</title></circle>
+  <circle cx="297.0" cy="158.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-28: 2,802,625 VNĐ</title></circle>
+  <circle cx="299.4" cy="158.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-29: 2,802,625 VNĐ</title></circle>
+  <circle cx="301.8" cy="161.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-30: 2,694,625 VNĐ</title></circle>
+  <circle cx="304.2" cy="160.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-03-31: 2,722,125 VNĐ</title></circle>
+  <circle cx="306.6" cy="160.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-01: 2,722,125 VNĐ</title></circle>
+  <circle cx="309.0" cy="154.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-02: 2,912,625 VNĐ</title></circle>
+  <circle cx="311.4" cy="148.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-03: 3,103,125 VNĐ</title></circle>
+  <circle cx="313.8" cy="142.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-04: 3,293,625 VNĐ</title></circle>
+  <circle cx="316.2" cy="142.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-05: 3,293,625 VNĐ</title></circle>
+  <circle cx="318.6" cy="146.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-06: 3,185,625 VNĐ</title></circle>
+  <circle cx="321.0" cy="148.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-07: 3,113,625 VNĐ</title></circle>
+  <circle cx="323.4" cy="148.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-08: 3,113,625 VNĐ</title></circle>
+  <circle cx="325.8" cy="147.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-09: 3,154,875 VNĐ</title></circle>
+  <circle cx="328.2" cy="145.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-10: 3,196,125 VNĐ</title></circle>
+  <circle cx="330.6" cy="149.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-11: 3,088,125 VNĐ</title></circle>
+  <circle cx="333.0" cy="149.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-12: 3,088,125 VNĐ</title></circle>
+  <circle cx="335.4" cy="134.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-13: 3,577,125 VNĐ</title></circle>
+  <circle cx="337.8" cy="134.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-14: 3,577,125 VNĐ</title></circle>
+  <circle cx="340.3" cy="134.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-15: 3,577,125 VNĐ</title></circle>
+  <circle cx="342.7" cy="137.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-16: 3,469,125 VNĐ</title></circle>
+  <circle cx="345.1" cy="136.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-17: 3,510,375 VNĐ</title></circle>
+  <circle cx="347.5" cy="130.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-18: 3,700,875 VNĐ</title></circle>
+  <circle cx="349.9" cy="130.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-19: 3,700,875 VNĐ</title></circle>
+  <circle cx="352.3" cy="128.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-20: 3,742,125 VNĐ</title></circle>
+  <circle cx="354.7" cy="128.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-21: 3,742,125 VNĐ</title></circle>
+  <circle cx="357.1" cy="128.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-22: 3,742,125 VNĐ</title></circle>
+  <circle cx="359.5" cy="132.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-23: 3,634,125 VNĐ</title></circle>
+  <circle cx="361.9" cy="135.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-24: 3,526,125 VNĐ</title></circle>
+  <circle cx="364.3" cy="129.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-25: 3,716,625 VNĐ</title></circle>
+  <circle cx="366.7" cy="129.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-26: 3,716,625 VNĐ</title></circle>
+  <circle cx="369.1" cy="133.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-27: 3,608,625 VNĐ</title></circle>
+  <circle cx="371.5" cy="133.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-28: 3,608,625 VNĐ</title></circle>
+  <circle cx="373.9" cy="133.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-29: 3,608,625 VNĐ</title></circle>
+  <circle cx="376.3" cy="136.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-04-30: 3,500,625 VNĐ</title></circle>
+  <circle cx="378.7" cy="139.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-01: 3,392,625 VNĐ</title></circle>
+  <circle cx="381.1" cy="138.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-02: 3,433,875 VNĐ</title></circle>
+  <circle cx="383.5" cy="138.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-03: 3,433,875 VNĐ</title></circle>
+  <circle cx="385.9" cy="137.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-04: 3,475,125 VNĐ</title></circle>
+  <circle cx="388.3" cy="137.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-05: 3,475,125 VNĐ</title></circle>
+  <circle cx="390.7" cy="137.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-06: 3,475,125 VNĐ</title></circle>
+  <circle cx="393.1" cy="135.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-07: 3,516,375 VNĐ</title></circle>
+  <circle cx="395.5" cy="134.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-08: 3,557,625 VNĐ</title></circle>
+  <circle cx="397.9" cy="137.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-09: 3,449,625 VNĐ</title></circle>
+  <circle cx="400.3" cy="137.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-10: 3,449,625 VNĐ</title></circle>
+  <circle cx="402.7" cy="136.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-11: 3,490,875 VNĐ</title></circle>
+  <circle cx="405.1" cy="136.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-12: 3,490,875 VNĐ</title></circle>
+  <circle cx="407.5" cy="136.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-13: 3,490,875 VNĐ</title></circle>
+  <circle cx="409.9" cy="140.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-14: 3,382,875 VNĐ</title></circle>
+  <circle cx="412.3" cy="134.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-15: 3,573,375 VNĐ</title></circle>
+  <circle cx="414.7" cy="132.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-16: 3,614,625 VNĐ</title></circle>
+  <circle cx="417.1" cy="132.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-17: 3,614,625 VNĐ</title></circle>
+  <circle cx="419.5" cy="131.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-18: 3,655,875 VNĐ</title></circle>
+  <circle cx="421.9" cy="130.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-19: 3,690,250 VNĐ</title></circle>
+  <circle cx="424.3" cy="130.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-20: 3,690,250 VNĐ</title></circle>
+  <circle cx="426.7" cy="133.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-21: 3,582,250 VNĐ</title></circle>
+  <circle cx="429.1" cy="127.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-22: 3,772,750 VNĐ</title></circle>
+  <circle cx="431.5" cy="122.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-23: 3,963,250 VNĐ</title></circle>
+  <circle cx="433.9" cy="122.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-24: 3,963,250 VNĐ</title></circle>
+  <circle cx="436.3" cy="125.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-25: 3,855,250 VNĐ</title></circle>
+  <circle cx="438.8" cy="128.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-26: 3,765,250 VNĐ</title></circle>
+  <circle cx="441.2" cy="128.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-27: 3,765,250 VNĐ</title></circle>
+  <circle cx="443.6" cy="131.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-28: 3,657,250 VNĐ</title></circle>
+  <circle cx="446.0" cy="134.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-29: 3,549,250 VNĐ</title></circle>
+  <circle cx="448.4" cy="133.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-30: 3,590,500 VNĐ</title></circle>
+  <circle cx="450.8" cy="133.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-05-31: 3,590,500 VNĐ</title></circle>
+  <circle cx="453.2" cy="132.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-01: 3,631,750 VNĐ</title></circle>
+  <circle cx="455.6" cy="134.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-02: 3,559,750 VNĐ</title></circle>
+  <circle cx="458.0" cy="134.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-03: 3,559,750 VNĐ</title></circle>
+  <circle cx="460.4" cy="133.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-04: 3,601,000 VNĐ</title></circle>
+  <circle cx="462.8" cy="127.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-05: 3,791,500 VNĐ</title></circle>
+  <circle cx="465.2" cy="121.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-06: 3,982,000 VNĐ</title></circle>
+  <circle cx="467.6" cy="121.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-07: 3,982,000 VNĐ</title></circle>
+  <circle cx="470.0" cy="124.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-08: 3,874,000 VNĐ</title></circle>
+  <circle cx="472.4" cy="127.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-09: 3,802,000 VNĐ</title></circle>
+  <circle cx="474.8" cy="127.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-10: 3,802,000 VNĐ</title></circle>
+  <circle cx="477.2" cy="125.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-11: 3,843,250 VNĐ</title></circle>
+  <circle cx="479.6" cy="124.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-12: 3,884,500 VNĐ</title></circle>
+  <circle cx="482.0" cy="127.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-13: 3,776,500 VNĐ</title></circle>
+  <circle cx="484.4" cy="127.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-14: 3,776,500 VNĐ</title></circle>
+  <circle cx="486.8" cy="126.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-15: 3,817,750 VNĐ</title></circle>
+  <circle cx="489.2" cy="126.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-16: 3,817,750 VNĐ</title></circle>
+  <circle cx="491.6" cy="126.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-17: 3,817,750 VNĐ</title></circle>
+  <circle cx="494.0" cy="125.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-18: 3,859,000 VNĐ</title></circle>
+  <circle cx="496.4" cy="128.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-19: 3,751,000 VNĐ</title></circle>
+  <circle cx="498.8" cy="127.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-20: 3,792,250 VNĐ</title></circle>
+  <circle cx="501.2" cy="127.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-21: 3,792,250 VNĐ</title></circle>
+  <circle cx="503.6" cy="130.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-22: 3,684,250 VNĐ</title></circle>
+  <circle cx="506.0" cy="130.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-23: 3,684,250 VNĐ</title></circle>
+  <circle cx="508.4" cy="130.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-24: 3,684,250 VNĐ</title></circle>
+  <circle cx="510.8" cy="129.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-25: 3,725,500 VNĐ</title></circle>
+  <circle cx="513.2" cy="128.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-26: 3,766,750 VNĐ</title></circle>
+  <circle cx="515.6" cy="126.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-27: 3,808,000 VNĐ</title></circle>
+  <circle cx="518.0" cy="126.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-28: 3,808,000 VNĐ</title></circle>
+  <circle cx="520.4" cy="130.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-29: 3,700,000 VNĐ</title></circle>
+  <circle cx="522.8" cy="130.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-06-30: 3,700,000 VNĐ</title></circle>
+  <circle cx="525.2" cy="130.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-01: 3,700,000 VNĐ</title></circle>
+  <circle cx="527.6" cy="133.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-02: 3,592,000 VNĐ</title></circle>
+  <circle cx="530.0" cy="127.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-03: 3,782,500 VNĐ</title></circle>
+  <circle cx="532.4" cy="131.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-04: 3,674,500 VNĐ</title></circle>
+  <circle cx="534.8" cy="131.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-05: 3,674,500 VNĐ</title></circle>
+  <circle cx="537.2" cy="131.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-06: 3,674,500 VNĐ</title></circle>
+  <circle cx="539.7" cy="131.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-07: 3,674,500 VNĐ</title></circle>
+  <circle cx="542.1" cy="131.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-08: 3,674,500 VNĐ</title></circle>
+  <circle cx="544.5" cy="129.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-09: 3,715,750 VNĐ</title></circle>
+  <circle cx="546.9" cy="128.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-10: 3,757,000 VNĐ</title></circle>
+  <circle cx="549.3" cy="122.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-11: 3,947,500 VNĐ</title></circle>
+  <circle cx="551.7" cy="122.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-12: 3,947,500 VNĐ</title></circle>
+  <circle cx="554.1" cy="125.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-13: 3,839,500 VNĐ</title></circle>
+  <circle cx="556.5" cy="125.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-14: 3,839,500 VNĐ</title></circle>
+  <circle cx="558.9" cy="125.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-15: 3,839,500 VNĐ</title></circle>
+  <circle cx="561.3" cy="124.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-16: 3,880,750 VNĐ</title></circle>
+  <circle cx="563.7" cy="127.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-17: 3,772,750 VNĐ</title></circle>
+  <circle cx="566.1" cy="126.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-18: 3,814,000 VNĐ</title></circle>
+  <circle cx="568.5" cy="126.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-19: 3,814,000 VNĐ</title></circle>
+  <circle cx="570.9" cy="120.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-20: 4,004,500 VNĐ</title></circle>
+  <circle cx="573.3" cy="120.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-21: 4,004,500 VNĐ</title></circle>
+  <circle cx="575.7" cy="120.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-22: 4,004,500 VNĐ</title></circle>
+  <circle cx="578.1" cy="124.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-23: 3,896,500 VNĐ</title></circle>
+  <circle cx="580.5" cy="113.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-24: 4,236,250 VNĐ</title></circle>
+  <circle cx="582.9" cy="107.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-25: 4,426,750 VNĐ</title></circle>
+  <circle cx="585.3" cy="107.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-26: 4,426,750 VNĐ</title></circle>
+  <circle cx="587.7" cy="106.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-27: 4,468,000 VNĐ</title></circle>
+  <circle cx="590.1" cy="106.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-28: 4,468,000 VNĐ</title></circle>
+  <circle cx="592.5" cy="106.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-29: 4,468,000 VNĐ</title></circle>
+  <circle cx="594.9" cy="95.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-30: 4,807,750 VNĐ</title></circle>
+  <circle cx="597.3" cy="94.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-07-31: 4,849,000 VNĐ</title></circle>
+  <circle cx="599.7" cy="98.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-01: 4,741,000 VNĐ</title></circle>
+  <circle cx="602.1" cy="98.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-02: 4,741,000 VNĐ</title></circle>
+  <circle cx="604.5" cy="96.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-03: 4,782,250 VNĐ</title></circle>
+  <circle cx="606.9" cy="96.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-04: 4,782,250 VNĐ</title></circle>
+  <circle cx="609.3" cy="96.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-05: 4,782,250 VNĐ</title></circle>
+  <circle cx="611.7" cy="100.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-06: 4,674,250 VNĐ</title></circle>
+  <circle cx="614.1" cy="98.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-07: 4,715,500 VNĐ</title></circle>
+  <circle cx="616.5" cy="92.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-08: 4,906,000 VNĐ</title></circle>
+  <circle cx="618.9" cy="92.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-09: 4,906,000 VNĐ</title></circle>
+  <circle cx="621.3" cy="96.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-10: 4,798,000 VNĐ</title></circle>
+  <circle cx="623.7" cy="96.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-11: 4,798,000 VNĐ</title></circle>
+  <circle cx="626.1" cy="96.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-12: 4,798,000 VNĐ</title></circle>
+  <circle cx="628.5" cy="91.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-13: 4,956,750 VNĐ</title></circle>
+  <circle cx="630.9" cy="90.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-14: 4,998,000 VNĐ</title></circle>
+  <circle cx="633.3" cy="93.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-15: 4,890,000 VNĐ</title></circle>
+  <circle cx="635.7" cy="93.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-16: 4,890,000 VNĐ</title></circle>
+  <circle cx="638.2" cy="92.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-17: 4,931,250 VNĐ</title></circle>
+  <circle cx="640.6" cy="92.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-18: 4,931,250 VNĐ</title></circle>
+  <circle cx="643.0" cy="92.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-19: 4,931,250 VNĐ</title></circle>
+  <circle cx="645.4" cy="95.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-20: 4,823,250 VNĐ</title></circle>
+  <circle cx="647.8" cy="94.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-21: 4,864,500 VNĐ</title></circle>
+  <circle cx="650.2" cy="92.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-22: 4,905,750 VNĐ</title></circle>
+  <circle cx="652.6" cy="92.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-23: 4,905,750 VNĐ</title></circle>
+  <circle cx="655.0" cy="87.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-24: 5,096,250 VNĐ</title></circle>
+  <circle cx="657.4" cy="87.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-25: 5,096,250 VNĐ</title></circle>
+  <circle cx="659.8" cy="87.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-26: 5,096,250 VNĐ</title></circle>
+  <circle cx="662.2" cy="87.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-27: 5,096,250 VNĐ</title></circle>
+  <circle cx="664.6" cy="85.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-28: 5,137,500 VNĐ</title></circle>
+  <circle cx="667.0" cy="84.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-29: 5,178,750 VNĐ</title></circle>
+  <circle cx="669.4" cy="84.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-30: 5,178,750 VNĐ</title></circle>
+  <circle cx="671.8" cy="83.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-08-31: 5,220,000 VNĐ</title></circle>
+  <circle cx="674.2" cy="83.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-01: 5,220,000 VNĐ</title></circle>
+  <circle cx="676.6" cy="83.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-02: 5,220,000 VNĐ</title></circle>
+  <circle cx="679.0" cy="83.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-03: 5,220,000 VNĐ</title></circle>
+  <circle cx="681.4" cy="81.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-04: 5,261,250 VNĐ</title></circle>
+  <circle cx="683.8" cy="76.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-05: 5,451,750 VNĐ</title></circle>
+  <circle cx="686.2" cy="76.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-06: 5,451,750 VNĐ</title></circle>
+  <circle cx="688.6" cy="79.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-07: 5,343,750 VNĐ</title></circle>
+  <circle cx="691.0" cy="79.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-08: 5,343,750 VNĐ</title></circle>
+  <circle cx="693.4" cy="79.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-09: 5,343,750 VNĐ</title></circle>
+  <circle cx="695.8" cy="79.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-10: 5,343,750 VNĐ</title></circle>
+  <circle cx="698.2" cy="82.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-11: 5,235,750 VNĐ</title></circle>
+  <circle cx="700.6" cy="81.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-12: 5,277,000 VNĐ</title></circle>
+  <circle cx="703.0" cy="81.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-13: 5,277,000 VNĐ</title></circle>
+  <circle cx="705.4" cy="84.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-14: 5,169,000 VNĐ</title></circle>
+  <circle cx="707.8" cy="84.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-15: 5,169,000 VNĐ</title></circle>
+  <circle cx="710.2" cy="84.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-16: 5,169,000 VNĐ</title></circle>
+  <circle cx="712.6" cy="84.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-17: 5,169,000 VNĐ</title></circle>
+  <circle cx="715.0" cy="83.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-18: 5,210,250 VNĐ</title></circle>
+  <circle cx="717.4" cy="77.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-19: 5,400,750 VNĐ</title></circle>
+  <circle cx="719.8" cy="77.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-20: 5,400,750 VNĐ</title></circle>
+  <circle cx="722.2" cy="76.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-21: 5,442,000 VNĐ</title></circle>
+  <circle cx="724.6" cy="76.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-22: 5,442,000 VNĐ</title></circle>
+  <circle cx="727.0" cy="76.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-23: 5,442,000 VNĐ</title></circle>
+  <circle cx="729.4" cy="76.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-24: 5,442,000 VNĐ</title></circle>
+  <circle cx="731.8" cy="79.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-25: 5,334,000 VNĐ</title></circle>
+  <circle cx="734.2" cy="78.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-26: 5,375,250 VNĐ</title></circle>
+  <circle cx="736.6" cy="78.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-27: 5,375,250 VNĐ</title></circle>
+  <circle cx="739.1" cy="72.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-28: 5,565,750 VNĐ</title></circle>
+  <circle cx="741.5" cy="72.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-29: 5,565,750 VNĐ</title></circle>
+  <circle cx="743.9" cy="72.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-09-30: 5,565,750 VNĐ</title></circle>
+  <circle cx="746.3" cy="72.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-01: 5,565,750 VNĐ</title></circle>
+  <circle cx="748.7" cy="66.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-02: 5,756,250 VNĐ</title></circle>
+  <circle cx="751.1" cy="65.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-03: 5,797,500 VNĐ</title></circle>
+  <circle cx="753.5" cy="65.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-04: 5,797,500 VNĐ</title></circle>
+  <circle cx="755.9" cy="64.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-05: 5,838,750 VNĐ</title></circle>
+  <circle cx="758.3" cy="64.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-06: 5,838,750 VNĐ</title></circle>
+  <circle cx="760.7" cy="64.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-07: 5,838,750 VNĐ</title></circle>
+  <circle cx="763.1" cy="64.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-08: 5,838,750 VNĐ</title></circle>
+  <circle cx="765.5" cy="67.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-09: 5,730,750 VNĐ</title></circle>
+  <circle cx="767.9" cy="66.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-10: 5,772,000 VNĐ</title></circle>
+  <circle cx="770.3" cy="66.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-11: 5,772,000 VNĐ</title></circle>
+  <circle cx="772.7" cy="69.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-12: 5,664,000 VNĐ</title></circle>
+  <circle cx="775.1" cy="69.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-13: 5,664,000 VNĐ</title></circle>
+  <circle cx="777.5" cy="69.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-14: 5,664,000 VNĐ</title></circle>
+  <circle cx="779.9" cy="69.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-15: 5,664,000 VNĐ</title></circle>
+  <circle cx="782.3" cy="72.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-16: 5,556,000 VNĐ</title></circle>
+  <circle cx="784.7" cy="76.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-17: 5,448,000 VNĐ</title></circle>
+  <circle cx="787.1" cy="76.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-18: 5,448,000 VNĐ</title></circle>
+  <circle cx="789.5" cy="70.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-19: 5,638,500 VNĐ</title></circle>
+  <circle cx="791.9" cy="70.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-20: 5,638,500 VNĐ</title></circle>
+  <circle cx="794.3" cy="70.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-21: 5,638,500 VNĐ</title></circle>
+  <circle cx="796.7" cy="70.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-22: 5,638,500 VNĐ</title></circle>
+  <circle cx="799.1" cy="68.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-23: 5,679,750 VNĐ</title></circle>
+  <circle cx="801.5" cy="67.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-24: 5,721,000 VNĐ</title></circle>
+  <circle cx="803.9" cy="67.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-25: 5,721,000 VNĐ</title></circle>
+  <circle cx="806.3" cy="61.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-26: 5,911,500 VNĐ</title></circle>
+  <circle cx="808.7" cy="61.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-27: 5,911,500 VNĐ</title></circle>
+  <circle cx="811.1" cy="61.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-28: 5,911,500 VNĐ</title></circle>
+  <circle cx="813.5" cy="61.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-29: 5,911,500 VNĐ</title></circle>
+  <circle cx="815.9" cy="63.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-30: 5,839,500 VNĐ</title></circle>
+  <circle cx="818.3" cy="60.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-10-31: 5,966,500 VNĐ</title></circle>
+  <circle cx="820.7" cy="62.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-01: 5,894,500 VNĐ</title></circle>
+  <circle cx="823.1" cy="62.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-02: 5,894,500 VNĐ</title></circle>
+  <circle cx="825.5" cy="58.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-03: 6,021,500 VNĐ</title></circle>
+  <circle cx="827.9" cy="54.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-04: 6,148,500 VNĐ</title></circle>
+  <circle cx="830.3" cy="54.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-05: 6,148,500 VNĐ</title></circle>
+  <circle cx="832.7" cy="53.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-06: 6,176,000 VNĐ</title></circle>
+  <circle cx="835.1" cy="55.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-07: 6,104,000 VNĐ</title></circle>
+  <circle cx="837.5" cy="58.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-08: 6,032,000 VNĐ</title></circle>
+  <circle cx="840.0" cy="60.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-09: 5,960,000 VNĐ</title></circle>
+  <circle cx="842.4" cy="62.4" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-10: 5,888,000 VNĐ</title></circle>
+  <circle cx="844.8" cy="64.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-11: 5,816,000 VNĐ</title></circle>
+  <circle cx="847.2" cy="64.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-12: 5,816,000 VNĐ</title></circle>
+  <circle cx="849.6" cy="64.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-13: 5,816,000 VNĐ</title></circle>
+  <circle cx="852.0" cy="66.9" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-14: 5,744,000 VNĐ</title></circle>
+  <circle cx="854.4" cy="63.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-15: 5,871,000 VNĐ</title></circle>
+  <circle cx="856.8" cy="62.1" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-16: 5,898,500 VNĐ</title></circle>
+  <circle cx="859.2" cy="61.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-17: 5,926,000 VNĐ</title></circle>
+  <circle cx="861.6" cy="57.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-18: 6,053,000 VNĐ</title></circle>
+  <circle cx="864.0" cy="57.3" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-19: 6,053,000 VNĐ</title></circle>
+  <circle cx="866.4" cy="56.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-20: 6,080,500 VNĐ</title></circle>
+  <circle cx="868.8" cy="58.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-21: 6,008,500 VNĐ</title></circle>
+  <circle cx="871.2" cy="54.8" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-22: 6,135,500 VNĐ</title></circle>
+  <circle cx="873.6" cy="57.0" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-23: 6,063,500 VNĐ</title></circle>
+  <circle cx="876.0" cy="56.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-24: 6,091,000 VNĐ</title></circle>
+  <circle cx="878.4" cy="56.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-25: 6,091,000 VNĐ</title></circle>
+  <circle cx="880.8" cy="56.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-26: 6,091,000 VNĐ</title></circle>
+  <circle cx="883.2" cy="56.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-27: 6,091,000 VNĐ</title></circle>
+  <circle cx="885.6" cy="52.2" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-28: 6,218,000 VNĐ</title></circle>
+  <circle cx="888.0" cy="54.5" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1.5"><title>2026-11-29: 6,146,000 VNĐ</title></circle>
+  <text x="888.0" y="44.5" fill="#4ade80" font-size="12" font-weight="bold" text-anchor="end">2026-11-29: 6,146,000 VNĐ</text>
+</svg>
+    <h3>Bảng Sao Kê Sổ Cái Đối Soát Quỹ Chuẩn (1.000.000 VNĐ)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Ngày Quay</th>
+            <th>Trạng Thái</th>
+            <th>Phán Quyết</th>
+            <th class="left">Đài Khuyến Nghị</th>
+            <th>Cấu Hình &amp; Bộ Số</th>
+            <th>Hệ Số</th>
+            <th>Tiền Cược</th>
+            <th>Kết Quả Nổ (18 Giải)</th>
+            <th>Tiền Thu</th>
+            <th>Lãi / Lỗ Ròng</th>
+            <th>Số Dư Sau Đối Soát</th>
+            <th>Quỹ Lãi Ròng</th>
+          </tr>
+        </thead>
+        <tbody><tr><td><code>2026-11-30</code><br/><small>Thứ 2</small></td><td><span class="badge badge-amber">PENDING</span></td><td>SKIP_NO_EDGE</td><td class="left"><span style="color:var(--muted);">NGHỈ (Quan sát TP. Hồ Chí Minh - <code>XSHCM</code>)</span></td><td><span style="color:var(--muted);">Quan sát <code>1x4</code>: 80, 85, 87, 89</span></td><td>0.00x</td><td>0đ</td><td>- nháy<br/><small>-</small></td><td>0đ</td><td class="pos">+0đ</td><td><strong>6,146,000đ</strong></td><td>5,146,000đ</td></tr><tr><td><code>2026-11-29</code><br/><small>Chủ Nhật</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Đà Lạt (Lâm Đồng) (<code>XSDL</code>)</td><td><code>4x1</code>: 07, 37, 47, 87</td><td>1.00x</td><td>72,000đ</td><td>0 nháy<br/><small>-</small></td><td>0đ</td><td class="neg">-72,000đ</td><td><strong>6,146,000đ</strong></td><td>5,146,000đ</td></tr><tr><td><code>2026-11-28</code><br/><small>Thứ 7</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Bình Phước (<code>XSBP</code>)</td><td><code>2x2</code>: 55, 58, 65, 68</td><td>1.00x</td><td>72,000đ</td><td>2 nháy<br/><small>58 (Giải Sáu (1)), 58 (Giải Nhất)</small></td><td>199,000đ</td><td class="pos">+127,000đ</td><td><strong>6,218,000đ</strong></td><td>5,218,000đ</td></tr><tr><td><code>2026-11-27</code><br/><small>Thứ 6</small></td><td><span class="badge badge-green">SETTLED</span></td><td>SKIP_NO_EDGE</td><td class="left"><span style="color:var(--muted);">NGHỈ (Quan sát Vĩnh Long - <code>XSVL</code>)</span></td><td><span style="color:var(--muted);">Quan sát <code>2x2</code>: 11, 15, 51, 55</span></td><td>0.00x</td><td>0đ</td><td>2 nháy<br/><small>15 (Giải Tư (4)), 55 (Giải Đặc Biệt)</small></td><td>0đ</td><td class="pos">+0đ</td><td><strong>6,091,000đ</strong></td><td>5,091,000đ</td></tr><tr><td><code>2026-11-26</code><br/><small>Thứ 5</small></td><td><span class="badge badge-green">SETTLED</span></td><td>SKIP_NO_EDGE</td><td class="left"><span style="color:var(--muted);">NGHỈ (Quan sát Quảng Trị - <code>XSQT</code>)</span></td><td><span style="color:var(--muted);">Quan sát <code>2x2</code>: 37, 38, 57, 58</span></td><td>0.00x</td><td>0đ</td><td>1 nháy<br/><small>58 (Giải Ba (2))</small></td><td>0đ</td><td class="pos">+0đ</td><td><strong>6,091,000đ</strong></td><td>5,091,000đ</td></tr><tr><td><code>2026-11-25</code><br/><small>Thứ 4</small></td><td><span class="badge badge-green">SETTLED</span></td><td>SKIP_NO_EDGE</td><td class="left"><span style="color:var(--muted);">NGHỈ (Quan sát Đồng Nai - <code>XSDN</code>)</span></td><td><span style="color:var(--muted);">Quan sát <code>4x1</code>: 13, 43, 83, 93</span></td><td>0.00x</td><td>0đ</td><td>1 nháy<br/><small>13 (Giải Tư (5))</small></td><td>0đ</td><td class="pos">+0đ</td><td><strong>6,091,000đ</strong></td><td>5,091,000đ</td></tr><tr><td><code>2026-11-24</code><br/><small>Thứ 3</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Bến Tre (<code>XSBT</code>)</td><td><code>2x2</code>: 05, 07, 95, 97</td><td>1.00x</td><td>72,000đ</td><td>1 nháy<br/><small>97 (Giải Tư (2))</small></td><td>99,500đ</td><td class="pos">+27,500đ</td><td><strong>6,091,000đ</strong></td><td>5,091,000đ</td></tr><tr><td><code>2026-11-23</code><br/><small>Thứ 2</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Thừa Thiên Huế (<code>XSTTH</code>)</td><td><code>4x1</code>: 06, 16, 36, 56</td><td>1.00x</td><td>72,000đ</td><td>0 nháy<br/><small>-</small></td><td>0đ</td><td class="neg">-72,000đ</td><td><strong>6,063,500đ</strong></td><td>5,063,500đ</td></tr><tr><td><code>2026-11-22</code><br/><small>Chủ Nhật</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Đà Lạt (Lâm Đồng) (<code>XSDL</code>)</td><td><code>4x1</code>: 37, 47, 67, 87</td><td>1.00x</td><td>72,000đ</td><td>2 nháy<br/><small>67 (Giải Nhì), 47 (Giải Đặc Biệt)</small></td><td>199,000đ</td><td class="pos">+127,000đ</td><td><strong>6,135,500đ</strong></td><td>5,135,500đ</td></tr><tr><td><code>2026-11-21</code><br/><small>Thứ 7</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Bình Phước (<code>XSBP</code>)</td><td><code>2x2</code>: 55, 58, 65, 68</td><td>1.00x</td><td>72,000đ</td><td>0 nháy<br/><small>-</small></td><td>0đ</td><td class="neg">-72,000đ</td><td><strong>6,008,500đ</strong></td><td>5,008,500đ</td></tr><tr><td><code>2026-11-20</code><br/><small>Thứ 6</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Vĩnh Long (<code>XSVL</code>)</td><td><code>1x4</code>: 51, 52, 54, 56</td><td>1.00x</td><td>72,000đ</td><td>1 nháy<br/><small>56 (Giải Tư (6))</small></td><td>99,500đ</td><td class="pos">+27,500đ</td><td><strong>6,080,500đ</strong></td><td>5,080,500đ</td></tr><tr><td><code>2026-11-19</code><br/><small>Thứ 5</small></td><td><span class="badge badge-green">SETTLED</span></td><td>SKIP_NO_EDGE</td><td class="left"><span style="color:var(--muted);">NGHỈ (Quan sát Quảng Trị - <code>XSQT</code>)</span></td><td><span style="color:var(--muted);">Quan sát <code>1x4</code>: 55, 56, 57, 58</span></td><td>0.00x</td><td>0đ</td><td>1 nháy<br/><small>56 (Giải Tư (6))</small></td><td>0đ</td><td class="pos">+0đ</td><td><strong>6,053,000đ</strong></td><td>5,053,000đ</td></tr><tr><td><code>2026-11-18</code><br/><small>Thứ 4</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Sóc Trăng (<code>XSST</code>)</td><td><code>4x1</code>: 08, 18, 58, 98</td><td>1.00x</td><td>72,000đ</td><td>2 nháy<br/><small>08 (Giải Tư (5)), 18 (Giải Nhì)</small></td><td>199,000đ</td><td class="pos">+127,000đ</td><td><strong>6,053,000đ</strong></td><td>5,053,000đ</td></tr><tr><td><code>2026-11-17</code><br/><small>Thứ 3</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Bến Tre (<code>XSBT</code>)</td><td><code>2x2</code>: 05, 07, 95, 97</td><td>1.00x</td><td>72,000đ</td><td>1 nháy<br/><small>97 (Giải Bảy)</small></td><td>99,500đ</td><td class="pos">+27,500đ</td><td><strong>5,926,000đ</strong></td><td>4,926,000đ</td></tr><tr><td><code>2026-11-16</code><br/><small>Thứ 2</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">TP. Hồ Chí Minh (<code>XSHCM</code>)</td><td><code>1x4</code>: 52, 53, 57, 59</td><td>1.00x</td><td>72,000đ</td><td>1 nháy<br/><small>53 (Giải Tư (2))</small></td><td>99,500đ</td><td class="pos">+27,500đ</td><td><strong>5,898,500đ</strong></td><td>4,898,500đ</td></tr><tr><td><code>2026-11-15</code><br/><small>Chủ Nhật</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Đà Lạt (Lâm Đồng) (<code>XSDL</code>)</td><td><code>4x1</code>: 37, 47, 67, 87</td><td>1.00x</td><td>72,000đ</td><td>2 nháy<br/><small>47 (Giải Năm), 47 (Giải Nhì)</small></td><td>199,000đ</td><td class="pos">+127,000đ</td><td><strong>5,871,000đ</strong></td><td>4,871,000đ</td></tr><tr><td><code>2026-11-14</code><br/><small>Thứ 7</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">TP. Hồ Chí Minh (<code>XSHCM</code>)</td><td><code>1x4</code>: 21, 22, 27, 29</td><td>1.00x</td><td>72,000đ</td><td>0 nháy<br/><small>-</small></td><td>0đ</td><td class="neg">-72,000đ</td><td><strong>5,744,000đ</strong></td><td>4,744,000đ</td></tr><tr><td><code>2026-11-13</code><br/><small>Thứ 6</small></td><td><span class="badge badge-green">SETTLED</span></td><td>SKIP_NO_EDGE</td><td class="left"><span style="color:var(--muted);">NGHỈ (Quan sát Vĩnh Long - <code>XSVL</code>)</span></td><td><span style="color:var(--muted);">Quan sát <code>2x2</code>: 14, 19, 54, 59</span></td><td>0.00x</td><td>0đ</td><td>1 nháy<br/><small>14 (Giải Ba (1))</small></td><td>0đ</td><td class="pos">+0đ</td><td><strong>5,816,000đ</strong></td><td>4,816,000đ</td></tr><tr><td><code>2026-11-12</code><br/><small>Thứ 5</small></td><td><span class="badge badge-green">SETTLED</span></td><td>SKIP_NO_EDGE</td><td class="left"><span style="color:var(--muted);">NGHỈ (Quan sát Quảng Trị - <code>XSQT</code>)</span></td><td><span style="color:var(--muted);">Quan sát <code>2x2</code>: 55, 58, 95, 98</span></td><td>0.00x</td><td>0đ</td><td>0 nháy<br/><small>-</small></td><td>0đ</td><td class="pos">+0đ</td><td><strong>5,816,000đ</strong></td><td>4,816,000đ</td></tr><tr><td><code>2026-11-11</code><br/><small>Thứ 4</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Đồng Nai (<code>XSDN</code>)</td><td><code>4x1</code>: 13, 23, 43, 83</td><td>1.00x</td><td>72,000đ</td><td>0 nháy<br/><small>-</small></td><td>0đ</td><td class="neg">-72,000đ</td><td><strong>5,816,000đ</strong></td><td>4,816,000đ</td></tr><tr><td><code>2026-11-10</code><br/><small>Thứ 3</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Bến Tre (<code>XSBT</code>)</td><td><code>2x2</code>: 05, 08, 75, 78</td><td>1.00x</td><td>72,000đ</td><td>0 nháy<br/><small>-</small></td><td>0đ</td><td class="neg">-72,000đ</td><td><strong>5,888,000đ</strong></td><td>4,888,000đ</td></tr><tr><td><code>2026-11-09</code><br/><small>Thứ 2</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">TP. Hồ Chí Minh (<code>XSHCM</code>)</td><td><code>1x4</code>: 21, 22, 27, 29</td><td>1.00x</td><td>72,000đ</td><td>0 nháy<br/><small>-</small></td><td>0đ</td><td class="neg">-72,000đ</td><td><strong>5,960,000đ</strong></td><td>4,960,000đ</td></tr><tr><td><code>2026-11-08</code><br/><small>Chủ Nhật</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Đà Lạt (Lâm Đồng) (<code>XSDL</code>)</td><td><code>4x1</code>: 39, 49, 69, 89</td><td>1.00x</td><td>72,000đ</td><td>0 nháy<br/><small>-</small></td><td>0đ</td><td class="neg">-72,000đ</td><td><strong>6,032,000đ</strong></td><td>5,032,000đ</td></tr><tr><td><code>2026-11-07</code><br/><small>Thứ 7</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Bình Phước (<code>XSBP</code>)</td><td><code>2x2</code>: 58, 59, 68, 69</td><td>1.00x</td><td>72,000đ</td><td>0 nháy<br/><small>-</small></td><td>0đ</td><td class="neg">-72,000đ</td><td><strong>6,104,000đ</strong></td><td>5,104,000đ</td></tr><tr><td><code>2026-11-06</code><br/><small>Thứ 6</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Vĩnh Long (<code>XSVL</code>)</td><td><code>2x2</code>: 11, 14, 51, 54</td><td>1.00x</td><td>72,000đ</td><td>1 nháy<br/><small>54 (Giải Đặc Biệt)</small></td><td>99,500đ</td><td class="pos">+27,500đ</td><td><strong>6,176,000đ</strong></td><td>5,176,000đ</td></tr><tr><td><code>2026-11-05</code><br/><small>Thứ 5</small></td><td><span class="badge badge-green">SETTLED</span></td><td>SKIP_NO_EDGE</td><td class="left"><span style="color:var(--muted);">NGHỈ (Quan sát Bình Định - <code>XSBDI</code>)</span></td><td><span style="color:var(--muted);">Quan sát <code>1x4</code>: 41, 44, 46, 48</span></td><td>0.00x</td><td>0đ</td><td>0 nháy<br/><small>-</small></td><td>0đ</td><td class="pos">+0đ</td><td><strong>6,148,500đ</strong></td><td>5,148,500đ</td></tr><tr><td><code>2026-11-04</code><br/><small>Thứ 4</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Đồng Nai (<code>XSDN</code>)</td><td><code>1x4</code>: 10, 13, 14, 16</td><td>1.00x</td><td>72,000đ</td><td>2 nháy<br/><small>10 (Giải Tám), 14 (Giải Đặc Biệt)</small></td><td>199,000đ</td><td class="pos">+127,000đ</td><td><strong>6,148,500đ</strong></td><td>5,148,500đ</td></tr><tr><td><code>2026-11-03</code><br/><small>Thứ 3</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Bến Tre (<code>XSBT</code>)</td><td><code>2x2</code>: 05, 08, 75, 78</td><td>1.00x</td><td>72,000đ</td><td>2 nháy<br/><small>75 (Giải Sáu (2)), 75 (Giải Tư (3))</small></td><td>199,000đ</td><td class="pos">+127,000đ</td><td><strong>6,021,500đ</strong></td><td>5,021,500đ</td></tr><tr><td><code>2026-11-02</code><br/><small>Thứ 2</small></td><td><span class="badge badge-green">SETTLED</span></td><td>SKIP_NO_EDGE</td><td class="left"><span style="color:var(--muted);">NGHỈ (Quan sát TP. Hồ Chí Minh - <code>XSHCM</code>)</span></td><td><span style="color:var(--muted);">Quan sát <code>1x4</code>: 21, 25, 27, 29</span></td><td>0.00x</td><td>0đ</td><td>1 nháy<br/><small>27 (Giải Ba (2))</small></td><td>0đ</td><td class="pos">+0đ</td><td><strong>5,894,500đ</strong></td><td>4,894,500đ</td></tr><tr><td><code>2026-11-01</code><br/><small>Chủ Nhật</small></td><td><span class="badge badge-green">SETTLED</span></td><td>PLAY_STANDARD</td><td class="left">Đà Lạt (Lâm Đồng) (<code>XSDL</code>)</td><td><code>4x1</code>: 39, 59, 79, 89</td><td>1.00x</td><td>72,000đ</td><td>0 nháy<br/><small>-</small></td><td>0đ</td><td class="neg">-72,000đ</td><td><strong>5,894,500đ</strong></td><td>4,894,500đ</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+</body>
+</html>

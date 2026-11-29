@@ -2,10 +2,10 @@
   "station_code": "XSKT",
   "station_name": "Kon Tum",
   "region": "Miền Trung",
-  "updated_at": "2026-11-22T22:26:19.136764+00:00",
-  "draw_count": 215,
-  "last_draw_date": "2026-11-22",
-  "sha256": "617e890022ccae6d698877881ca95171b3378ccf90332afd85761cc103a0301e",
+  "updated_at": "2026-11-29T23:06:02.142839+00:00",
+  "draw_count": 216,
+  "last_draw_date": "2026-11-29",
+  "sha256": "b6b2583100b3845c9e42229876bcd98f515976e7872a2f9f1d560899bec5a1d9",
   "draws": [
     {
       "station_code": "XSKT",
@@ -5165,6 +5165,30 @@
         "62",
         "05",
         "89"
+      ]
+    },
+    {
+      "station_code": "XSKT",
+      "draw_date": "2026-11-29",
+      "prizes_last2": [
+        "60",
+        "52",
+        "66",
+        "17",
+        "20",
+        "46",
+        "35",
+        "84",
+        "06",
+        "00",
+        "20",
+        "69",
+        "59",
+        "83",
+        "49",
+        "22",
+        "54",
+        "17"
       ]
     }
   ]

@@ -2,10 +2,10 @@
   "station_code": "XSTTH",
   "station_name": "Thừa Thiên Huế",
   "region": "Miền Trung",
-  "updated_at": "2026-11-24T03:18:27.149486+00:00",
-  "draw_count": 405,
-  "last_draw_date": "2026-11-23",
-  "sha256": "91858daa1a0ea3893ddaa1f76d54fd7d4d26514d6656412ae83621c4e98f001c",
+  "updated_at": "2026-11-29T23:05:58.211163+00:00",
+  "draw_count": 406,
+  "last_draw_date": "2026-11-29",
+  "sha256": "137eca426561ba9782118e3a758c5ca95ed692baf6f2ce4b2445e81a7521d00e",
   "draws": [
     {
       "station_code": "XSTTH",
@@ -9725,6 +9725,30 @@
         "58",
         "18",
         "89"
+      ]
+    },
+    {
+      "station_code": "XSTTH",
+      "draw_date": "2026-11-29",
+      "prizes_last2": [
+        "88",
+        "75",
+        "57",
+        "69",
+        "64",
+        "83",
+        "35",
+        "38",
+        "93",
+        "51",
+        "44",
+        "74",
+        "40",
+        "62",
+        "57",
+        "85",
+        "18",
+        "49"
       ]
     }
   ]

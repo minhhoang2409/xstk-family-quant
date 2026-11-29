@@ -2,10 +2,10 @@
   "station_code": "XSKH",
   "station_name": "Khánh Hòa",
   "region": "Miền Trung",
-  "updated_at": "2026-11-26T00:58:45.767531+00:00",
-  "draw_count": 405,
-  "last_draw_date": "2026-11-25",
-  "sha256": "61cdd6a70acbc0ed3932ffe597fa649fb0b4ce9be40b8a1e7c7bb45671efb2b1",
+  "updated_at": "2026-11-29T23:06:00.165885+00:00",
+  "draw_count": 406,
+  "last_draw_date": "2026-11-29",
+  "sha256": "fd6fed23cf29f252fa10e22a456a6a63561309511056090d6e0db979d3a28b5c",
   "draws": [
     {
       "station_code": "XSKH",
@@ -9725,6 +9725,30 @@
         "30",
         "08",
         "23"
+      ]
+    },
+    {
+      "station_code": "XSKH",
+      "draw_date": "2026-11-29",
+      "prizes_last2": [
+        "48",
+        "88",
+        "83",
+        "63",
+        "57",
+        "70",
+        "90",
+        "67",
+        "94",
+        "05",
+        "00",
+        "35",
+        "41",
+        "52",
+        "87",
+        "80",
+        "73",
+        "87"
       ]
     }
   ]

@@ -2,10 +2,10 @@
   "station_code": "XSTG",
   "station_name": "Tiền Giang",
   "region": "Miền Nam",
-  "updated_at": "2026-11-22T22:26:12.699662+00:00",
-  "draw_count": 215,
-  "last_draw_date": "2026-11-22",
-  "sha256": "535f4ab94984ea48646cc824acf7bfbd0b13bf7b8162ef3cc7f2785957fedc3e",
+  "updated_at": "2026-11-29T23:05:52.870543+00:00",
+  "draw_count": 216,
+  "last_draw_date": "2026-11-29",
+  "sha256": "5137dfba813a66075b0d0c4c885fb82588cfe0c33f197c1b02a2a7f623f771c9",
   "draws": [
     {
       "station_code": "XSTG",
@@ -5165,6 +5165,30 @@
         "36",
         "35",
         "64"
+      ]
+    },
+    {
+      "station_code": "XSTG",
+      "draw_date": "2026-11-29",
+      "prizes_last2": [
+        "53",
+        "16",
+        "71",
+        "91",
+        "75",
+        "99",
+        "49",
+        "49",
+        "30",
+        "26",
+        "13",
+        "12",
+        "08",
+        "98",
+        "97",
+        "24",
+        "86",
+        "36"
       ]
     }
   ]

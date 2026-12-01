@@ -2,10 +2,10 @@
   "station_code": "XSPY",
   "station_name": "Phú Yên",
   "region": "Miền Trung",
-  "updated_at": "2026-11-24T03:18:28.783489+00:00",
-  "draw_count": 216,
-  "last_draw_date": "2026-11-23",
-  "sha256": "74f88e3b61b88419c70d2a8600d0c71e6513c8a4979337d8ee6f9da6f604d3f5",
+  "updated_at": "2026-12-01T07:41:42.528129+00:00",
+  "draw_count": 217,
+  "last_draw_date": "2026-11-30",
+  "sha256": "1cb8915889da6f19ddeb4758de256a23843a4eab77037df5e653b2cb933b14ae",
   "draws": [
     {
       "station_code": "XSPY",
@@ -5189,6 +5189,30 @@
         "87",
         "85",
         "79"
+      ]
+    },
+    {
+      "station_code": "XSPY",
+      "draw_date": "2026-11-30",
+      "prizes_last2": [
+        "01",
+        "35",
+        "45",
+        "03",
+        "26",
+        "49",
+        "24",
+        "95",
+        "54",
+        "21",
+        "84",
+        "82",
+        "48",
+        "89",
+        "99",
+        "99",
+        "52",
+        "15"
       ]
     }
   ]

@@ -2,10 +2,10 @@
   "station_code": "XSCM",
   "station_name": "Cà Mau",
   "region": "Miền Nam",
-  "updated_at": "2026-11-24T03:18:25.241212+00:00",
-  "draw_count": 216,
-  "last_draw_date": "2026-11-23",
-  "sha256": "e6f1378adb482bdcef277b90018940f83de672aa676f68a410b498e6fafecbea",
+  "updated_at": "2026-12-01T07:41:39.232789+00:00",
+  "draw_count": 217,
+  "last_draw_date": "2026-11-30",
+  "sha256": "0744c9fb14c99744aa5f8c47ebc902836fe20409045348e6f9e9d9c418de63b2",
   "draws": [
     {
       "station_code": "XSCM",
@@ -5189,6 +5189,30 @@
         "39",
         "27",
         "51"
+      ]
+    },
+    {
+      "station_code": "XSCM",
+      "draw_date": "2026-11-30",
+      "prizes_last2": [
+        "19",
+        "15",
+        "48",
+        "12",
+        "60",
+        "80",
+        "27",
+        "57",
+        "57",
+        "74",
+        "68",
+        "49",
+        "56",
+        "95",
+        "52",
+        "42",
+        "34",
+        "88"
       ]
     }
   ]

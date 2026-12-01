@@ -2,10 +2,10 @@
   "station_code": "XSDT",
   "station_name": "Đồng Tháp",
   "region": "Miền Nam",
-  "updated_at": "2026-11-24T03:18:23.561613+00:00",
-  "draw_count": 216,
-  "last_draw_date": "2026-11-23",
-  "sha256": "718859a03eabe6767bfea3672b1ede3a45907c91e86c9e97583ea986ad09ec0e",
+  "updated_at": "2026-12-01T07:41:37.813346+00:00",
+  "draw_count": 217,
+  "last_draw_date": "2026-11-30",
+  "sha256": "6b2c098a3a45bd67c66d82deeb92f2d24dfcb1bc4c0ee4e7184a358670f01c93",
   "draws": [
     {
       "station_code": "XSDT",
@@ -5189,6 +5189,30 @@
         "44",
         "15",
         "42"
+      ]
+    },
+    {
+      "station_code": "XSDT",
+      "draw_date": "2026-11-30",
+      "prizes_last2": [
+        "51",
+        "95",
+        "50",
+        "33",
+        "36",
+        "70",
+        "38",
+        "18",
+        "25",
+        "41",
+        "77",
+        "19",
+        "75",
+        "14",
+        "29",
+        "94",
+        "54",
+        "87"
       ]
     }
   ]

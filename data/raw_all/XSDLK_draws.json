@@ -2,10 +2,10 @@
   "station_code": "XSDLK",
   "station_name": "Đắk Lắk",
   "region": "Miền Trung",
-  "updated_at": "2026-11-25T01:23:44.109867+00:00",
-  "draw_count": 216,
-  "last_draw_date": "2026-11-24",
-  "sha256": "d17cfac40d37c9a25cb877908eea48dd8373085fc2b7b81baaaa0b4f7ddd73a6",
+  "updated_at": "2026-12-02T14:25:07.324621+00:00",
+  "draw_count": 217,
+  "last_draw_date": "2026-12-01",
+  "sha256": "64e5d8dad8ea7701a308d138923e97dc04ce345182b04c8e9e49184a62a450dd",
   "draws": [
     {
       "station_code": "XSDLK",
@@ -5189,6 +5189,30 @@
         "69",
         "59",
         "29"
+      ]
+    },
+    {
+      "station_code": "XSDLK",
+      "draw_date": "2026-12-01",
+      "prizes_last2": [
+        "14",
+        "36",
+        "73",
+        "91",
+        "66",
+        "37",
+        "43",
+        "98",
+        "59",
+        "45",
+        "56",
+        "41",
+        "22",
+        "09",
+        "19",
+        "85",
+        "06",
+        "52"
       ]
     }
   ]

@@ -2,10 +2,10 @@
   "station_code": "XSBL",
   "station_name": "Bạc Liêu",
   "region": "Miền Nam",
-  "updated_at": "2026-11-25T01:23:42.266584+00:00",
-  "draw_count": 216,
-  "last_draw_date": "2026-11-24",
-  "sha256": "fa0ab017e7405c2b26d5b0a56ef75d6f79453d4e75b999548061c1a738a808ca",
+  "updated_at": "2026-12-02T14:25:05.129755+00:00",
+  "draw_count": 217,
+  "last_draw_date": "2026-12-01",
+  "sha256": "2ad1c8ad17f8b5191fef00c41b6f91d115979195cb9b774a48a6b3cc32a10f35",
   "draws": [
     {
       "station_code": "XSBL",
@@ -5189,6 +5189,30 @@
         "76",
         "13",
         "78"
+      ]
+    },
+    {
+      "station_code": "XSBL",
+      "draw_date": "2026-12-01",
+      "prizes_last2": [
+        "52",
+        "84",
+        "73",
+        "68",
+        "73",
+        "79",
+        "47",
+        "84",
+        "01",
+        "20",
+        "82",
+        "76",
+        "70",
+        "41",
+        "27",
+        "86",
+        "37",
+        "24"
       ]
     }
   ]

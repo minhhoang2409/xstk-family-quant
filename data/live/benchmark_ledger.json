@@ -3,21 +3,21 @@
   "starting_bankroll_vnd": 1000000,
   "base_stake_per_number_vnd": 18000,
   "payout_per_hit_vnd": 99500,
-  "current_bankroll_vnd": 6146000,
-  "house_money_surplus_vnd": 5146000,
+  "current_bankroll_vnd": 6173500,
+  "house_money_surplus_vnd": 5173500,
   "peak_bankroll_vnd": 6218000,
   "min_bankroll_vnd": 1000000,
   "max_drawdown_vnd": 432000,
-  "total_tracked_days": 335,
-  "played_days": 193,
+  "total_tracked_days": 336,
+  "played_days": 194,
   "rest_days": 142,
-  "win_days": 122,
+  "win_days": 123,
   "loss_days": 70,
-  "total_cost_vnd": 19530000,
-  "total_revenue_vnd": 24676000,
-  "net_profit_vnd": 5146000,
-  "updated_at": "2026-12-01T05:00:00+07:00",
-  "sha256": "1d9d7ef72ec9c2da19f7e7c2af733a7c984a4d8be348eeaeb2670f6ed3c2ede9",
+  "total_cost_vnd": 19602000,
+  "total_revenue_vnd": 24775500,
+  "net_profit_vnd": 5173500,
+  "updated_at": "2026-12-02T05:00:00+07:00",
+  "sha256": "e3d588c4725c529bf7d54e097ba799ceec04b47fba800ff28520c5ee164d68ab",
   "entries": [
     {
       "draw_date": "2026-01-01",
@@ -16998,7 +16998,7 @@
     {
       "draw_date": "2026-12-01",
       "weekday_vn": "Thứ 3",
-      "settlement_status": "PENDING",
+      "settlement_status": "SETTLED",
       "verdict_tier": "PLAY_STANDARD",
       "chosen_station_code": "XSBT",
       "chosen_station_name": "Bến Tre",
@@ -17014,13 +17014,65 @@
       "bankroll_before_vnd": 6146000,
       "house_money_before_vnd": 5146000,
       "cost_vnd": 72000,
+      "actual_prizes_last2": [
+        "29",
+        "68",
+        "75",
+        "33",
+        "01",
+        "93",
+        "09",
+        "54",
+        "95",
+        "54",
+        "31",
+        "93",
+        "11",
+        "90",
+        "32",
+        "78",
+        "75",
+        "59"
+      ],
+      "hit_count_k": 1,
+      "hit_details": [
+        {
+          "prize_index": 8,
+          "prize_label": "Giải Tư (3)",
+          "number": "95"
+        }
+      ],
+      "revenue_vnd": 99500,
+      "net_profit_vnd": 27500,
+      "bankroll_after_vnd": 6173500,
+      "house_money_after_vnd": 5173500
+    },
+    {
+      "draw_date": "2026-12-02",
+      "weekday_vn": "Thứ 4",
+      "settlement_status": "PENDING",
+      "verdict_tier": "PLAY_STANDARD",
+      "chosen_station_code": "XSST",
+      "chosen_station_name": "Sóc Trăng",
+      "chosen_region": "Miền Nam",
+      "chosen_config_id": "4x1",
+      "selected_numbers": [
+        "08",
+        "38",
+        "68",
+        "98"
+      ],
+      "recommended_multiplier": 1.0,
+      "bankroll_before_vnd": 6173500,
+      "house_money_before_vnd": 5173500,
+      "cost_vnd": 72000,
       "actual_prizes_last2": [],
       "hit_count_k": null,
       "hit_details": [],
       "revenue_vnd": 0,
       "net_profit_vnd": 0,
-      "bankroll_after_vnd": 6146000,
-      "house_money_after_vnd": 5146000
+      "bankroll_after_vnd": 6173500,
+      "house_money_after_vnd": 5173500
     }
   ]
 }

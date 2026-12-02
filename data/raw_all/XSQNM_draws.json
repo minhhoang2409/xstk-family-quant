@@ -2,10 +2,10 @@
   "station_code": "XSQNM",
   "station_name": "Quảng Nam",
   "region": "Miền Trung",
-  "updated_at": "2026-11-25T01:23:45.475617+00:00",
-  "draw_count": 216,
-  "last_draw_date": "2026-11-24",
-  "sha256": "2caa2a1e490248feeccd44ea7b3b59d51132a7d2ed9fa4386da8f07c8fb007cd",
+  "updated_at": "2026-12-02T14:25:08.852272+00:00",
+  "draw_count": 217,
+  "last_draw_date": "2026-12-01",
+  "sha256": "2bcde98d53e4f10467cea3bb3ef6cc1cdb0048a9928f09bbf1e55e3d1f5be072",
   "draws": [
     {
       "station_code": "XSQNM",
@@ -5189,6 +5189,30 @@
         "62",
         "47",
         "22"
+      ]
+    },
+    {
+      "station_code": "XSQNM",
+      "draw_date": "2026-12-01",
+      "prizes_last2": [
+        "33",
+        "63",
+        "81",
+        "48",
+        "30",
+        "77",
+        "57",
+        "79",
+        "75",
+        "68",
+        "29",
+        "59",
+        "63",
+        "82",
+        "02",
+        "03",
+        "59",
+        "41"
       ]
     }
   ]

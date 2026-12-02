@@ -2,10 +2,10 @@
   "station_code": "XSVT",
   "station_name": "Vũng Tàu",
   "region": "Miền Nam",
-  "updated_at": "2026-11-25T01:23:40.699111+00:00",
-  "draw_count": 216,
-  "last_draw_date": "2026-11-24",
-  "sha256": "6e8b53149447f3797a6df95cd99cc05fdb7f9eebb7460a0beafb1043e1fc2a08",
+  "updated_at": "2026-12-02T14:25:03.616888+00:00",
+  "draw_count": 217,
+  "last_draw_date": "2026-12-01",
+  "sha256": "784b677221935558ef4be33307ee74792f1ee0f5a54741d0121b4c86c3139bfe",
   "draws": [
     {
       "station_code": "XSVT",
@@ -5189,6 +5189,30 @@
         "39",
         "17",
         "19"
+      ]
+    },
+    {
+      "station_code": "XSVT",
+      "draw_date": "2026-12-01",
+      "prizes_last2": [
+        "42",
+        "47",
+        "70",
+        "69",
+        "56",
+        "84",
+        "43",
+        "95",
+        "93",
+        "21",
+        "59",
+        "76",
+        "16",
+        "88",
+        "04",
+        "77",
+        "93",
+        "28"
       ]
     }
   ]
